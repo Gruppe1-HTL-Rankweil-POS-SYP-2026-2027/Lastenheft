@@ -102,6 +102,27 @@ CAM:
 | FA-XX | Topic und Bildtyp sind Parameter, welche in config.yaml eingestellt werden können. | FA | Muss | POS-A4 | Nach dem ändern und speichern von den Parametern, sollten sie geupdated werden. |
 | FA-XX | Mit einem Knopf im Viewer, kann das aktuelle Bild in einem ausgewählten Pfad gespeichert werden. | FA | Muss | POS-A4 | Nach dem drücken des Knopfes, erscheint das Bild im ausgewählten Pfad. |
 
+### Teil B2: 
+<> author: Christof
+| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
+|-|-|-|-|-|-|
+| FA-XX | **slam_toolbox** von ROS2 Jazzy auf Turtlebot und PC instalieren über `custom install script` | FA | Muss | POS-B2 | slam_toolbox kann auf pc und Turtlebot verwendet werden |
+| FA-XX | Die Eingaben sind der Lidar-Scan (**/scan**) und die `TF-Transformationen`. Prüft, ob die Frames **odom**, **base_link** und der **Lidar-Frame** vorhanden sind
+(ros2 run tf2_tools view_frames). | FA | Muss | POS-B2 | Es wirft einen entsprechenden fahler bei fehlenden Frames |
+| FA-XX | In der Simulation muss **use_sim_time** aktiviert sein; am echten Roboter wird die `reale ROS-Zeit` verwendet. | FA | Muss | POS-B2 | Die Simualtion und real Life haben akkurate Zeitmessungen |
+| FA-XX | **slam_toolbox** veröffentlicht die Karte als **nav_msgs/OccupancyGrid** auf **/map** | FA | Muss | POS-B2 | unter **/map** befindet sich die Karte als **nav_msgs/OccupancyGrid**
+| FA-XX | **slam_toolbox** stellt die korrigierte Transformation map -> **odom** bereit. | FA | Muss | POS-B2 | die korriegirte map **odom** ist abrufbar |
+
+| FA-XX | Die Karte mit RViz2 auf dem pc anzeigen | FA | Muss | POS-B2 | Die Karte muss gut dargestellt werden und `Fixed Frame map` muss stimmen |
+| FA-XX | Dokumentation, ob eine Loop Closure sichtbar wird währen eine Route, die an einem Ort vorbeiführt und später in dessen Nähe zurückkehrt abgefahren wird, und wie sie die Karte verändert. | FA | Muss | POS-B2 | Dokumentation ist vorhanden. |
+| FA-XX | Vergleich der SLAM-Karte aus B2 mit der Odometrie-Baseline aus B1: Wandversatz, geschlossene Ecken, Drift und Kartenqualität. | FA | Muss | POS-B2 | Ausführlich Dokumentation des Vergleichs Vorhanden |
+| FA-XX | Die finale Karte wird über den Map-Saver (z. B. ros2 run nav2_map_server map_saver_cli -f <dateipfad>) gespeichert. Prüft, dass Kartenbild und
+YAML-Metadaten erzeugt werden. | FA | Muss | POS-B2 | Es wird erfolgreich Gespeichert |
+| FA-XX | Prüfung dass Kartenbild und der YAML-Metadaten. | FA | Muss | POS-B2 | Dokumentaion der Prüfung |
+<> author: Christof ende.
+
+
+
 ### Teil C: Backend mit FastAPI
 
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
@@ -132,7 +153,13 @@ CAM:
 
 **A2 zu Requirements machen**
 
-## Use Cases und User Stories
+## 5. Use Cases und User Stories
+### 5.1 User Stories
+### 5.2 Use Cases:
+### 5.3 Use Case Diagramm:
+### 5.4 Use Case Beschreibung:
+
+
 ## Aktivitätsdiagramm
 ## Sequenzdiagramm
 ## Komponentendiagramm
