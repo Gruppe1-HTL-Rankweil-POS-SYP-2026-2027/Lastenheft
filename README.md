@@ -20,81 +20,35 @@ TODO
 
 ## Requirements
 
-MOVEMENT:
-
 Autor: Reichart Tobias
 
 TODO: Vlad, Alexei, Christof co-autor -> richtig anschreiben
 
 TODO: Prio durchgehen
 
+## A1: Steuerung
+
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |-|-|-|-|-|-|
-| FA-01 | Ein Computer soll sich per DDS von ROS2 zu dem Roboter verbinden können | FA | Muss | POS-A1 | TODO |
-| FA-02 | **TODO: ist das requirement noch benötigt?** Der Roboter soll durch drücken der Pfeiltasten auf dem verbundenen Computer gesteuert werden können. Pfeiltaste oben: Roboter nach vorne, Pfeiltaste rechts: Roboter nach rechts drehen, Pfeiltaste runter: Roboter nach hinten, Pfeiltaste links: Roboter nach links drehen | FA | Muss | POS-A1 | TODO |
-| FA-03 | Wenn auf dem verbundenen Computer die Pfeiltaste nach oben oder die Pfeiltaste nach unten gedrückt wird, bewegt sich der Roboter nach vorne oder hinten. | FA | Muss | POS-A1 | Wenn Pfeiltaste oben gedrückt wird, bewegt sich der Roboter nach vorne. Bei Pfeiltaste runter, nach hinten. Wenn beide Tasten gedrückt werden, dann soll der Roboter sich nicht bewegen. Wenn keine der zwei Tasten gedrückt wird soll er stehenbleiben. |
-| FA-03 | Die Geschwindigkeit, mit der sich der Roboter gerade nach vorne oder hinten bewegt, ist 90% der einstellbaren maximalen Fahrgeschwindigkeit. | FA | Muss | POS-A1 | Wenn Pfeiltaste oben gedrückt wird, bewegt sich der Roboter nach vorne. Bei Pfeiltaste runter, nach hinten. Wenn beide Tasten gedrückt werden, dann soll der Roboter sich nicht bewegen. Wenn keine der zwei Tasten gedrückt wird soll er stehenbleiben. |
-| FA-09 | Die maximale Fahrgeschwindigkeit des Roboters soll zur Laufzeit in 10% Schritten **TODO: Passt das? durch den Viewer** auf dem verbundenen Computer geändert werden können. 'W': Geschwindigkeit +10% 'S': Geschwindigkeit -10% (% ) | FA | Muss | POS-A1 | TODO |
-| FA-09 | Die maximale Fahrgeschwindigkeit des Roboters soll zur Laufzeit in 10% Schritten **TODO: Passt das? durch den Viewer** auf dem verbundenen Computer geändert werden können. 'W': Geschwindigkeit +10% 'S': Geschwindigkeit -10% (% ) | FA | Muss | POS-A1 | TODO |
-| FA-03 | Wenn auf dem verbundenen Computer die Pfeiltaste nach links oder die Pfeiltaste nach rechts gedrückt wird und Pfeiltaste nach vorne oder nach unten nicht gedrückt werden, dreht sich der Roboter auf der Stelle nach links oder rechts. | FA | Muss | POS-A1 | Wenn nur Pfeiltaste nach links gedrückt wird, dreht sich der Roboter auf der Stelle nach links (Linker Reifen nach Hinten, Rechter Reifen nach vorne (mit der gleichen Drehgeschwindigkeit)). Das gleiche gilt für Pfeiltaste nach rechts auch (nur halt Drehung nach rechts). Wenn Pfeiltaste nach links und rechts gleichzeitig gedrückt werden, soll der Roboter sich nicht drehen. Bei |
-| FA-04 | Die Bewegungen des Roboters sollen durch drücken der Leertaste auf dem verbunden Computer gestoppt werden können. | FA | Muss | POS-A1 | TODO |
-| FA-05 | Die Verbindung vom Roboter zum verbundenen Computer soll durch drücken der 'q' Taste auf diesem beendet werden können. | FA | Muss | POS-A1 | TODO |
-| FA-06 | Die Tasteninputs auf dem verbundenen Computer sollen, durch ein Terminal auf diesem, an den Roboter gesendet werden sollen. | FA | Muss | POS-A1 | TODO |
-| FA-07 | Die Tasteninputs im Terminal des verbundenen Computer sollen ohne drücken der Enter-Taste an den Roboter gesendet werden sollen. | FA | Muss | POS-A1 | TODO |
-| FA-08 | geometry_msgs/Twist auf /cmd_vel_key mit 10 Hz veröffentlichen **TODO** | FA | Muss | POS-A1 | TODO |
-| FA-10 | Die Geschwindigkeit des Roboters soll im Viewer angezeigt werden sollen **TODO** | FA | Muss | POS-A1 | TODO |
-| FA-11 | Es soll auf dem Raspberry Pi des Roboters ein config.yaml Datei für einstellbare Parameter geben. | FA | Muss | POS-A1 | TODO |
-| FA-12 | In config.yaml soll es einen Parameter für die Start-Geschwindigkeit geben. | FA | Muss | POS-A1 | TODO |
-| FA-13 | Beim Start der Verbindung mit dem Roboter soll dieser die Parameter aus config.yaml benutzten. | FA | Muss | POS-A1 | TODO |
-| FA-14 | Beim Beenden der Verbindung zum Roboter bleibt das Terminal des verbundenen Computer benutzbar. | FA | Muss | POS-A1 | TODO |
-| FA-15 | **TODO: und es wird ein Stopp gesendet."** zu requirement | FA | Muss | POS-A1 | TODO |
-| FA-16 | Abonniert /cmd_vel_key und /scan, veröffentlicht geometry_msgs/TwistStamped auf /cmd_vel (Typ per Parameter umschaltbar) **TODO: zu requirement** | FA | Muss | POS-A2 | TODO |
-| FA-17 | In config.yaml soll die maximale linear Geschwindigkeit als Parameter eingestellt werden können | FA | Muss | POS-A2 | TODO |
-| FA-18 | In config.yaml soll die maximale Winkelgeschwindigkeit als Parameter eingestellt werden können | FA | Muss | POS-A2 | TODO |
-| FA-19 |  | FA | Muss | POS-A2 | TODO |
-| FA-20 | TODO | FA | Muss | POS-A2 | TODO |
-| FA-21 | TODO | FA | Muss | POS-A2 | TODO |
-| FA-22 | TODO | FA | Muss | POS-A2 | TODO |
-| FA-23 | TODO | FA | Muss | POS-A2 | TODO |
-| FA-24 | TODO | FA | Muss | POS-A2 | TODO |
-
-
-Movement **TODO: In Tabelle schreiben**:
-
-
-Ein Computer kann sich per DDS von ROS2 zu dem Roboter verbinden.
-Die Tasteninputs auf dem verbundenen Computer werden, durch ein Terminal auf diesem, an den Roboter gesendet.
-Die Tasteninputs im Terminal des verbundenen Computer werden ohne drücken der Enter-Taste an den Roboter gesendet.
-Die Bewegungen des Roboters sollen durch drücken der Leertaste auf dem verbunden Computer gestoppt werden können.
-Die Verbindung vom Roboter zum verbundenen Computer soll durch drücken der 'q' Taste auf diesem beendet werden können.
-Die Fahrgeschwindigkeit (linear velocity) des Roboters ist in Meter pro Sekunde angegeben. TODO: 
-Die Fahrgeschwindigkeit des Roboters beträgt maximal 90% der maximalen Geschwindigkeit die der Roboter fahren kann.
-Die Fahrgeschwindigkeit des Roboters, mit der sich der Roboter gerade nach vorne oder hinten bewegt, kann zur Laufzeit geändert werden.
-Die Fahrgeschwindigkeit des Roboters kann, durch druck der Tasten 'W' und 'S' im Terminal des verbundenen Computers, eingestellt werden. 'W': +10% Geschwindigkeit 'S': -10% Geschwindigkeit.
-Während im Terminal des verbundenen Computers die Pfeiltaste nach oben oder die Pfeiltaste nach unten gedrückt wird, beschleunigt der Roboter mit der Fahrgeschwindigkeit nach vorne (bei Pfeiltaste nach oben) oder hinten (bei Pfeiltaste nach unten).
-
-MOTOR:
-
-<> author: Christof
-| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
-|-|-|-|-|-|-|
-| FA-XX | Abonniert /cmd_vel_key | FA | Muss | POS-A2 | Fehler wenn /cmd_vel_key nicht lesbar |
-| FA-XX | Abonniert /scan | FA | Muss | POS-A2 | Fehler wenn /scan nicht lesbar |
-| FA-XX | Veröffentlicht geometry_msgs/TwistStamped auf /cmd_vel | FA | Muss | POS-A2 | man bekommt bei /cmd_vel die richtigen daten |
-| FA-XX | man kann maximale lineare und Winkelgeschwindichkeiten in einem Parameter ändern | FA | Muss | POS-A2 | es gibt Parameter zur anpassung der Maximalen Winkel und Linearen-Geschwindichkeit |
-| FA-XX | wenn länger als eine in einem Parameter festlegbare Zeit keinen Bfehl kommt wird gestoppt | FA | Muss | POS-A2 | Der Roboter stoppt nach beenden der Steuerung inerhalb der gewünschten Zeit |
-| FA-XX | Vorwärtsfahrt wird gesperrt, wenn vorne (±30°) ein Hindernis näher als ein in einem Parameter einstellbarer Abstand ist. | FA | Muss | POS-A2 | Roboter stoppt wen inerhalb des gewünschten bereichs vor ihm ein Hinderniss erkannt wird |
-| FA-XX | wenn roboter Wegen eines Hindernisses vor ihm nicht weiterfahren kann, bleibt drehen und Rückwärtsfahren weiterhin möglich.| FA | Muss | POS-A2 | Roboter kann trotz hinderniss vor ihm nach hinten fahren der sich drehen |
-<>author Christof ende.
-
-LIDAR:
+| FA-xx | Ein Computer kann sich per DDS von ROS2 zu dem Roboter verbinden. | FA | Muss | POS-A1 | Ein Computer kann sich mit dem Roboter verbinden |
+| FA-xx | In einem Terminal in dem **keyboard_teleop** ausgeführt wird, werden alle Tasteninputs ohne das nach jedem Input Enter gedrückt werden muss, gelesen. | FA | Muss | POS-A1 | Die Tasteneingaben werden eingelesen, ohne das man danach Enter drücken muss |
+| FA-xx | **keyboard_teleop** kann durch Drücken der Taste q und Strg+C beendet werden. | FA | Muss | POS-A1 | TODO |
+| FA-xx | Wenn **keyboard_teleop** beendet wird, ist das Terminal wieder normal benutzbar. | FA | Muss | POS-A1 | TODO |
+| FA-xx | Die Bewegungen des Roboters werden durch drücken der Leertaste auf dem verbunden Computer gestoppt. | FA | Muss | POS-A1 | TODO |
+| FA-xx | Die Fahrgeschwindigkeit (linear velocity) des Roboters beträgt maximal der in **TODO: A2- linear velocity parameter linken** definierten maximalen Fahrgeschwindigkeit. | FA |Muss | POS-A1 | TODO |
+| FA-xx | Die Sollgeschwindigkeit des Roboters kann im **keyboard_teleop** Terminal zur Laufzeit in 10% (% von der maximalen Geschwindigkeit die der Roboter fahren kann (0.22m/s)) Schritten geändert werden. | FA | Muss | POS-A1 | TODO |
+| FA-xx | **keyboard_teleop** zeigt in der Ausgabe an, was die aktuelle **Soll**- und **Fahr**geschwindigkeit ist.| FA | Muss | POS-A1 | TODO |
+| FA-xx | **keyboard_teleop** zeigt in der Ausgabe an, was die Winkelgeschwindigkeit ist.| FA | Muss | POS-A1 | TODO |
+| FA-xx | Wenn im **keyboard_teleop** Terminal des verbundenen Computers die Pfeiltaste nach oben oder die Pfeiltaste nach unten gedrückt wird, wird die Fahrgeschwindigkeit (linear velocity x) auf (bei Pfeiltaste nach unten negative) **Sollgeschwindigkeit** gesetzt. | FA | Muss | POS-A1 | TODO |
+| FA-xx | Wenn im **keyboard_teleop** Terminal des verbundenen Computers die Pfeiltaste nach links oder nach rechts gedrückt wird, wird die Winkelgeschwindigkeit auf (bei rechts -) 1 rad/s gesetzt. | FA | Muss | POS-A1 | TODO |
+| FA-xx | Das Movement wird in **geometry_msgs/Twist** Nachrichten (lineare und angulare Velocity) mit **10 Hz** auf den Topic **/cmd_vel_key** veröffentlicht. | FA | Muss | POS-A1 | Auf dem Topic /cmd_vel_key wird in ca. 10 Hz Abständen die  |
 
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |-|-|-|-|-|-|
 | FA-XX | Im Terminal müssen 4 Werte angezeigt werden. Anzahl gültiger Messpunke, nächstes Objekt mit Entfernung & Winkel, kleinster Abstand je Sektor (vorne, hinten, links, rechts) und die gefahrene Strecke, die aus /odom gelesen wird. Die Werte sollten im Terminal aktualisiert werden und nicht neu ausgegeben werden. | FA | Muss | POS-A3 | Im Terminal werden die richtigen Werte ausgegeben |
 | FA-XX | Ungültige Werte sollten ignoriert werden. | FA | Muss | POS-A3 | Im Terminal sollten anstatt die Ungültigen Werte, der Text "Ungültiger Wert" stehen. |
 
-CAM:
+## A4: Kamera
 
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |-|-|-|-|-|-|
@@ -102,28 +56,25 @@ CAM:
 | FA-XX | Topic und Bildtyp sind Parameter, welche in config.yaml eingestellt werden können. | FA | Muss | POS-A4 | Nach dem ändern und speichern von den Parametern, sollten sie geupdated werden. |
 | FA-XX | Mit einem Knopf im Viewer, kann das aktuelle Bild in einem ausgewählten Pfad gespeichert werden. | FA | Muss | POS-A4 | Nach dem drücken des Knopfes, erscheint das Bild im ausgewählten Pfad. |
 
-### Teil B2: 
-<> author: Christof
+## B1: Einfache Odometrie-Kartierung
+
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |-|-|-|-|-|-|
-| FA-XX | **slam_toolbox** von ROS2 Jazzy auf Turtlebot und PC instalieren über `custom install script` | FA | Muss | POS-B2 | slam_toolbox kann auf pc und Turtlebot verwendet werden |
-| FA-XX | Die Eingaben sind der Lidar-Scan (**/scan**) und die `TF-Transformationen`. Prüft, ob die Frames **odom**, **base_link** und der **Lidar-Frame** vorhanden sind
-(ros2 run tf2_tools view_frames). | FA | Muss | POS-B2 | Es wirft einen entsprechenden fahler bei fehlenden Frames |
-| FA-XX | In der Simulation muss **use_sim_time** aktiviert sein; am echten Roboter wird die `reale ROS-Zeit` verwendet. | FA | Muss | POS-B2 | Die Simualtion und real Life haben akkurate Zeitmessungen |
-| FA-XX | **slam_toolbox** veröffentlicht die Karte als **nav_msgs/OccupancyGrid** auf **/map** | FA | Muss | POS-B2 | unter **/map** befindet sich die Karte als **nav_msgs/OccupancyGrid**
-| FA-XX | **slam_toolbox** stellt die korrigierte Transformation map -> **odom** bereit. | FA | Muss | POS-B2 | die korriegirte map **odom** ist abrufbar |
+| FA-XX | `/scan` und `/odom` sollen als Eingabedaten für Karte benutzt werden. | FA | Muss | POS-B1 | Wenn die Karte aus `/scan` und `/odom` gemacht wird. |
+| FA-XX | Die Karte ist ein Raster und soll aus Zellen gemacht werden, deren größe einstellbar ist. | FA | Muss | POS-B1 | Die Karte wird aus einstellbaren Zellen gemacht. |
+| FA-XX | Jede Zelle kann einen Wert haben. -1 steht für unbekannt, 0 steht für frei und ein wert von 1 - 100 zeigt an wie viel von der Zelle belegt ist. | FA | Muss | POS-B1 | Jede Zelle zeigt den richtigen Wert an. |
+| FA-XX | Jeder gültige Messpunkt wird aus dem Roboter-Koordinatensystem in das Karten-Koordinatensystem umgerechnet. | FA | Muss | POS-B1 | Das Roboter-Koordinatensystem wird ohne Fehler in das Karten-Koordinatensystem umgerechnet. |
+| FA-XX | Für die umrechnung der Koordinatensysteme, werden Position und Ausrichtung (mit der Yaw ansicht) aus der Odometrie verwendet. | FA | Muss | POS-B1 | Die Daten für die umrechnung sind die Position und Ausrichtung von der Yaw ansicht, aus der Odometrie. |
+| FA-XX | Die Zelle die am Messpunkt liegt, ist eine **belegte** Zelle. Die restlichen Zellen zwischen dem Roboter und dem Messpunkt sind **frei**. | FA | Muss | POS-B1 | Nur die Zelle am Messpunkt ist eine belegte Zelle, die restlichen sind frei. |
+| FA-XX | Die Karte wird durchgehen live aktualisiert. | FA | Muss | POS-B1 | Die Karte akutalisiert sich. |
+| FA-XX | Die Karte kann lokal als Bild gespeichert werden. | FA | Muss | POS-B1 | Z.B. per Knopfdruck wird die Karte lokal gespeichert. (z.b. als *CoolesBild.png*) |
+| FA-XX | Die Karte wird unter `/map_baseline` veröffentlicht, damit sie nicht mit `/map` von slam_toolbox kollidiert. | FA | Muss | POS-B1 | Man findet die Karte unter `/map_baseline`. |
+| FA-XX | Es sollen folgende Parameter existieren, Zellgröße, Kartengröße, Kartenursprung, maximale Reichweite und Sendeintervall. | FA | Muss | POS-B1 | Die Parameter existieren und speichern die richtigen Werte. |
+| FA-XX | Die aktuelle Karte wird entweder periodisch oder per Anfrage, durch den `map_uploader`, ans Backend gesendet. | FA | Muss | POS-B1 | Das Backend kriegt die aktuelle Karte. |
 
-| FA-XX | Die Karte mit RViz2 auf dem pc anzeigen | FA | Muss | POS-B2 | Die Karte muss gut dargestellt werden und `Fixed Frame map` muss stimmen |
-| FA-XX | Dokumentation, ob eine Loop Closure sichtbar wird währen eine Route, die an einem Ort vorbeiführt und später in dessen Nähe zurückkehrt abgefahren wird, und wie sie die Karte verändert. | FA | Muss | POS-B2 | Dokumentation ist vorhanden. |
-| FA-XX | Vergleich der SLAM-Karte aus B2 mit der Odometrie-Baseline aus B1: Wandversatz, geschlossene Ecken, Drift und Kartenqualität. | FA | Muss | POS-B2 | Ausführlich Dokumentation des Vergleichs Vorhanden |
-| FA-XX | Die finale Karte wird über den Map-Saver (z. B. ros2 run nav2_map_server map_saver_cli -f <dateipfad>) gespeichert. Prüft, dass Kartenbild und
-YAML-Metadaten erzeugt werden. | FA | Muss | POS-B2 | Es wird erfolgreich Gespeichert |
-| FA-XX | Prüfung dass Kartenbild und der YAML-Metadaten. | FA | Muss | POS-B2 | Dokumentaion der Prüfung |
-<> author: Christof ende.
+**TODO:** Hinweise zur Umsetzung aufschreiben.
 
-
-
-### Teil C: Backend mit FastAPI
+### C: Backend mit FastAPI
 
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |-|-|-|-|-|-|
@@ -150,9 +101,16 @@ YAML-Metadaten erzeugt werden. | FA | Muss | POS-B2 | Es wird erfolgreich Gespei
 | FA-U02 | Die Backend-Adresse und der API-Schlüssel müssen Parameter des Nodes `map_uploader` sein. | FA | Muss | POS-C | Nach dem Ändern der Backend-Adresse in der Parameterdatei und einem Neustart des Nodes sendet er an die neue Adresse. Der Schlüssel steht nicht im Repository. |
 | FA-U03 | Wenn das Backend nicht erreichbar ist, darf der Node `map_uploader` nicht abstürzen. Er muss den Fehler melden und das Senden später erneut versuchen. | FA | Muss | POS-C | Bei gestopptem Backend läuft der Node weiter und gibt eine Fehlermeldung im Log aus. Nach dem Start des Backends wird die Karte ohne Neustart des Nodes übertragen. |
 
-
-**A2 zu Requirements machen**
-
+## D: Viewer
+| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
+|-|-|-|-|-|-|
+| FA-XX | Der Viewer muss in einem eigenen Repository sein und ohne ROS funktionsfähig sein. | FA | Muss | POS-D| Der Viewer funktioniert auch ohne ROS. |
+| FA-XX | Der Viewer ruft eine Liste von Karten beim Backend ab und zeigt diese an. | FA | Muss | POS-D| Die Kartenliste wird vom Backend abgerufen und im Viewer angezeigt. |
+| FA-XX | Das Raster einer Karte wird grafisch angezeigt und die verschiedenen Zellenarten werden farbisch angezeigt. *(Siehe B1 **TODO: Genaue Aufgabe hinschreiben** *) | FA | Muss | POS-D| Verschieden Zellen (unbekannt, frei und belegt) haben unterschiedliche Farben. |
+| FA-XX | Jede Karte hat verschiedene Parameter, die auch angezeigt werden. Name, Erstellungszeit, Zellgröße und Größe der Karte. | FA | Muss | POS-D| Die verschiedenen Parameter werden im Viewer für jede Karte angezeigt. |
+| FA-XX | Per Schaltfläche oder Taste wird die Liste der Karten aktualisiert. | FA | Muss | POS-D| Nach dem input wird die Liste erneuert. |
+| FA-XX | Fehlermeldungen die passieren können, wenn das Backend nicht erreicht werden kann, sollen verständlich sein. | FA | Muss | POS-D| Fehlermeldungen die auftauchen sollen leicht verstanden werden können. |
+| FA-XX | Die Technologie für den Viewer ist frei wählbar, soll aber im README.md begründet werden. | FA | Muss | POS-D| Im README.md steht der grund warum wir die Technologie gewählt haben, welche wir haben. |
 ## 5. Use Cases und User Stories
 ### 5.1 User Stories
 ### 5.2 Use Cases:
