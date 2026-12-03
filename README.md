@@ -151,6 +151,8 @@ Autor: TODO
 
 ## Use Cases und User Stories
 ## Aktivitätsdiagramm
+![[Aktivitätsdiagramm_1.png]]
+![[Aktivitätsdiagramm_2.png]]
 ## Sequenzdiagramm
 ## Komponentendiagramm
 ## ER-Diagramm
