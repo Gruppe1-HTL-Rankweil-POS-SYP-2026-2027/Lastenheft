@@ -20,35 +20,65 @@ TODO
 
 ## Requirements
 
-Autor: Reichart Tobias
-
-TODO: Vlad, Alexei, Christof co-autor -> richtig anschreiben
-
 TODO: Prio durchgehen
 
-## A1: Steuerung
+TODO: NFA Requirements
+
+### A1: Steuerung
+
+Autor: Tobias
+
+Begrifferklärung:
+- Sollgeschwindigkeit:
+    - Einstellbarer Wert den man mit W und S ändern kann
+- Fahrgeschwindigkeit:
+    - lineare Velocity
+    - Geschwindigkeit mit der der Roboter fährt
+    - Bei Drücken von Pfeiltaste nach Oben oder Unten wird die Fahrgeschwindigkeit auf die (bei Unten negative) Sollgeschwindigkeit gesetzt
 
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |-|-|-|-|-|-|
-| FA-xx | Ein Computer kann sich per DDS von ROS2 zu dem Roboter verbinden. | FA | Muss | POS-A1 | Ein Computer kann sich mit dem Roboter verbinden |
-| FA-xx | In einem Terminal in dem **keyboard_teleop** ausgeführt wird, werden alle Tasteninputs ohne das nach jedem Input Enter gedrückt werden muss, gelesen. | FA | Muss | POS-A1 | Die Tasteneingaben werden eingelesen, ohne das man danach Enter drücken muss |
-| FA-xx | **keyboard_teleop** kann durch Drücken der Taste q und Strg+C beendet werden. | FA | Muss | POS-A1 | TODO |
-| FA-xx | Wenn **keyboard_teleop** beendet wird, ist das Terminal wieder normal benutzbar. | FA | Muss | POS-A1 | TODO |
-| FA-xx | Die Bewegungen des Roboters werden durch drücken der Leertaste auf dem verbunden Computer gestoppt. | FA | Muss | POS-A1 | TODO |
-| FA-xx | Die Fahrgeschwindigkeit (linear velocity) des Roboters beträgt maximal der in **TODO: A2- linear velocity parameter linken** definierten maximalen Fahrgeschwindigkeit. | FA |Muss | POS-A1 | TODO |
-| FA-xx | Die Sollgeschwindigkeit des Roboters kann im **keyboard_teleop** Terminal zur Laufzeit in 10% (% von der maximalen Geschwindigkeit die der Roboter fahren kann (0.22m/s)) Schritten geändert werden. | FA | Muss | POS-A1 | TODO |
-| FA-xx | **keyboard_teleop** zeigt in der Ausgabe an, was die aktuelle **Soll**- und **Fahr**geschwindigkeit ist.| FA | Muss | POS-A1 | TODO |
-| FA-xx | **keyboard_teleop** zeigt in der Ausgabe an, was die Winkelgeschwindigkeit ist.| FA | Muss | POS-A1 | TODO |
-| FA-xx | Wenn im **keyboard_teleop** Terminal des verbundenen Computers die Pfeiltaste nach oben oder die Pfeiltaste nach unten gedrückt wird, wird die Fahrgeschwindigkeit (linear velocity x) auf (bei Pfeiltaste nach unten negative) **Sollgeschwindigkeit** gesetzt. | FA | Muss | POS-A1 | TODO |
-| FA-xx | Wenn im **keyboard_teleop** Terminal des verbundenen Computers die Pfeiltaste nach links oder nach rechts gedrückt wird, wird die Winkelgeschwindigkeit auf (bei rechts -) 1 rad/s gesetzt. | FA | Muss | POS-A1 | TODO |
-| FA-xx | Das Movement wird in **geometry_msgs/Twist** Nachrichten (lineare und angulare Velocity) mit **10 Hz** auf den Topic **/cmd_vel_key** veröffentlicht. | FA | Muss | POS-A1 | Auf dem Topic /cmd_vel_key wird in ca. 10 Hz Abständen die  |
+| FA-xx | **TODO: Braucht man das?** Ein Computer kann sich per DDS von ROS2 zu dem Roboter verbinden. | FA | Muss | POS-A1 | Ein Computer kann sich mit dem Roboter verbinden |
+| FA-xx | In einem Terminal in dem **keyboard_teleop** ausgeführt wird, werden alle Tasteninputs ohne das nach jedem Input Enter gedrückt werden muss, gelesen. | FA | Muss | POS-A1 | Die Tasteneingaben werden eingelesen, ohne das man danach Enter drücken muss. |
+| FA-xx | Der Node **keyboard_teleop** kann durch Drücken der Taste q beendet werden. | FA | Muss | POS-A1 | Wenn im Terminal in dem **keyboard_teleop** läuft q gedrückt wird, wird **keyboard_teleop** beendet. |
+| FA-xx | Wenn **keyboard_teleop** beendet wird, ist das Terminal wieder normal benutzbar. | FA | Muss | POS-A1 | Wenn **keyboard_teleop** beendet wird, kann das Terminal wieder normal benutzt werden. |
+| FA-xx | Die Bewegungen des Roboters werden durch drücken der Leertaste auf dem verbunden Computer gestoppt. | FA | Muss | POS-A1 | Wenn die Leertaste gedrückt wird, werden die Bewegungen des Roboters gestoppt und er bleibt stehen. |
+| FA-xx | **TODO: Ist das noch benötigt?** Die Fahrgeschwindigkeit (linear velocity) des Roboters beträgt maximal der Sollgeschwindigkeit (**TODO: Oder Parameter mit max geschwindigkeit**). | FA |Muss | POS-A1 | Die Fahrgeschwindigkeit des Roboters kann nicht größer als die in Sollgeschwindigkeit sein. |
+| FA-xx | Die Sollgeschwindigkeit des Roboters kann im **keyboard_teleop** Terminal zur Laufzeit mithilfe der Tasten W und S in 10% (% von der maximalen Geschwindigkeit die der Roboter fahren kann (0.22m/s)) Schritten geändert werden. | FA | Muss | POS-A1 | Wenn man W drückt, wird die Sollgeschwindigkeit um 10% der maximalen Geschwindigkeit die der Roboter fahren kann erhöht. Wenn man S drückt, wird die Sollgeschwindigkeit um 10% verkleinert. Die Sollgeschwindigkeit ist im Intervall [0m/s;0.22m/s] |
+| FA-xx | **keyboard_teleop** zeigt in der Ausgabe an, was die aktuelle **Soll**- und **Fahr**geschwindigkeit ist.| FA | Muss | POS-A1 | Wenn man **keyboard_teleop** ausführt, kann man sehen, was die aktuelle Soll und Fahrgeschwindigkeit ist. |
+| FA-xx | **keyboard_teleop** zeigt in der Ausgabe an, was die Winkelgeschwindigkeit ist.| FA | Muss | POS-A1 | Wenn man **keyboard_teleop** ausführt, kann man sehen, was die aktuelle Winkelgeschwindigkeit ist |
+| FA-xx | Wenn im **keyboard_teleop** Terminal des verbundenen Computers die Pfeiltaste nach oben oder die Pfeiltaste nach unten gedrückt wird, wird die Fahrgeschwindigkeit (linear velocity x) auf (bei Pfeiltaste nach unten negative) **Sollgeschwindigkeit** gesetzt. | FA | Muss | POS-A1 | Wenn man Pfeiltaste nach oben drückt, fährt der Roboter mit der Sollgeschwindigkeit nach vorne. Wenn man Pfeiltaste nach unten drückt, fährt der Roboter mit der Sollgeschwindigkeit nach hinten. Der Roboter bleibt erst stehen, wenn q (**keyboard_teleop** beenden) oder Leertaste (Alle movements beenden) gedrückt wird. |
+| FA-xx | Wenn im **keyboard_teleop** Terminal des verbundenen Computers die Pfeiltaste nach links oder nach rechts gedrückt wird, wird die Winkelgeschwindigkeit auf (bei rechts -) 1 rad/s gesetzt. | FA | Muss | POS-A1 | Wenn man die Pfeiltaste nach links drückt, dreht sich der Roboter nach links. Wenn man die Pfeiltaste nach rechts drückt dreht der Roboter sich nach rechts. Der Roboter hört sich erst auf zu drehen, wenn Leertaste oder q gedrückt wird. |
+| FA-xx | Wenn mehrere Bewegungstasten nacheinander gedrückt werden, die die gleiche Achse kontrollieren, zählt nur die zuletzt gedrückte. | FA | Muss | POS-A1 | Wenn man zuerst Pfeiltaste nach rechts und danach Pfeiltaste nach links drückt, dann dreht sich der Roboter nach links. Das gleiche mit Pfeiltaste nach oben/unten. |
+| FA-xx | Wenn die Fahrgeschwindigkeit negativ (Roboter fährt rückwärts) ist, wird die Winkelgeschwindigkeit mit -1 multipliziert. | FA | Muss | POS-A1 | Wenn man die Pfeiltaste nach links und die Pfeiltaste nach unten gleichzeitig drückt, dann bewegt sich der Roboter nach hinten und nach links, das Gleiche bei Pfeiltaste nach rechts und Pfeiltaste nach unten, nur nach hinten rechts. Bei Pfeiltaste nach Oben und Pfeiltaste nach links oder nach rechts soll der Roboter sich Vorwärts und in die Richtung der Pfeiltaste bewegen.  |
+| FA-xx | Das Movement wird in **geometry_msgs/Twist** Nachrichten (lineare und angulare Velocity) mit ca. **10 Hz** auf den Topic **/cmd_vel_key** veröffentlicht. | FA | Muss | POS-A1 | Auf dem Topic /cmd_vel_key wird in ca. 10 Hz Abständen die lineare und angulare Velocity in **geometry_msgs/Twist** Nachrichten gepulished. |
+
+### A2: MOTOR
+
+Autor: Christof
+
+| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
+|-|-|-|-|-|-|
+| FA-XX | Abonniert /cmd_vel_key | FA | Muss | POS-A2 | Fehler wenn /cmd_vel_key nicht lesbar |
+| FA-XX | Abonniert /scan | FA | Muss | POS-A2 | Fehler wenn /scan nicht lesbar |
+| FA-XX | Veröffentlicht geometry_msgs/TwistStamped auf /cmd_vel | FA | Muss | POS-A2 | man bekommt bei /cmd_vel die richtigen daten |
+| FA-XX | man kann maximale lineare und Winkelgeschwindichkeiten in einem Parameter ändern | FA | Muss | POS-A2 | es gibt Parameter zur anpassung der Maximalen Winkel und Linearen-Geschwindichkeit |
+| FA-XX | wenn länger als eine in einem Parameter festlegbare Zeit keinen Bfehl kommt wird gestoppt | FA | Muss | POS-A2 | Der Roboter stoppt nach beenden der Steuerung inerhalb der gewünschten Zeit |
+| FA-XX | Vorwärtsfahrt wird gesperrt, wenn vorne (±30°) ein Hindernis näher als ein in einem Parameter einstellbarer Abstand ist. | FA | Muss | POS-A2 | Roboter stoppt wen inerhalb des gewünschten bereichs vor ihm ein Hinderniss erkannt wird |
+| FA-XX | wenn roboter Wegen eines Hindernisses vor ihm nicht weiterfahren kann, bleibt drehen und Rückwärtsfahren weiterhin möglich.| FA | Muss | POS-A2 | Roboter kann trotz hinderniss vor ihm nach hinten fahren der sich drehen |
+
+### A3: Lidar
+
+Autor: TODO
 
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |-|-|-|-|-|-|
 | FA-XX | Im Terminal müssen 4 Werte angezeigt werden. Anzahl gültiger Messpunke, nächstes Objekt mit Entfernung & Winkel, kleinster Abstand je Sektor (vorne, hinten, links, rechts) und die gefahrene Strecke, die aus /odom gelesen wird. Die Werte sollten im Terminal aktualisiert werden und nicht neu ausgegeben werden. | FA | Muss | POS-A3 | Im Terminal werden die richtigen Werte ausgegeben |
 | FA-XX | Ungültige Werte sollten ignoriert werden. | FA | Muss | POS-A3 | Im Terminal sollten anstatt die Ungültigen Werte, der Text "Ungültiger Wert" stehen. |
 
-## A4: Kamera
+### A4: Kamera
+
+Autor: TODO
 
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |-|-|-|-|-|-|
@@ -56,7 +86,9 @@ TODO: Prio durchgehen
 | FA-XX | Topic und Bildtyp sind Parameter, welche in config.yaml eingestellt werden können. | FA | Muss | POS-A4 | Nach dem ändern und speichern von den Parametern, sollten sie geupdated werden. |
 | FA-XX | Mit einem Knopf im Viewer, kann das aktuelle Bild in einem ausgewählten Pfad gespeichert werden. | FA | Muss | POS-A4 | Nach dem drücken des Knopfes, erscheint das Bild im ausgewählten Pfad. |
 
-## B1: Einfache Odometrie-Kartierung
+### B1: Einfache Odometrie-Kartierung
+
+Autor: TODO
 
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |-|-|-|-|-|-|
@@ -75,6 +107,8 @@ TODO: Prio durchgehen
 **TODO:** Hinweise zur Umsetzung aufschreiben.
 
 ### C: Backend mit FastAPI
+
+Autor: TODO
 
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |-|-|-|-|-|-|
@@ -101,7 +135,10 @@ TODO: Prio durchgehen
 | FA-U02 | Die Backend-Adresse und der API-Schlüssel müssen Parameter des Nodes `map_uploader` sein. | FA | Muss | POS-C | Nach dem Ändern der Backend-Adresse in der Parameterdatei und einem Neustart des Nodes sendet er an die neue Adresse. Der Schlüssel steht nicht im Repository. |
 | FA-U03 | Wenn das Backend nicht erreichbar ist, darf der Node `map_uploader` nicht abstürzen. Er muss den Fehler melden und das Senden später erneut versuchen. | FA | Muss | POS-C | Bei gestopptem Backend läuft der Node weiter und gibt eine Fehlermeldung im Log aus. Nach dem Start des Backends wird die Karte ohne Neustart des Nodes übertragen. |
 
-## D: Viewer
+### D: Viewer
+
+Autor: TODO
+
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |-|-|-|-|-|-|
 | FA-XX | Der Viewer muss in einem eigenen Repository sein und ohne ROS funktionsfähig sein. | FA | Muss | POS-D| Der Viewer funktioniert auch ohne ROS. |
@@ -111,6 +148,7 @@ TODO: Prio durchgehen
 | FA-XX | Per Schaltfläche oder Taste wird die Liste der Karten aktualisiert. | FA | Muss | POS-D| Nach dem input wird die Liste erneuert. |
 | FA-XX | Fehlermeldungen die passieren können, wenn das Backend nicht erreicht werden kann, sollen verständlich sein. | FA | Muss | POS-D| Fehlermeldungen die auftauchen sollen leicht verstanden werden können. |
 | FA-XX | Die Technologie für den Viewer ist frei wählbar, soll aber im README.md begründet werden. | FA | Muss | POS-D| Im README.md steht der grund warum wir die Technologie gewählt haben, welche wir haben. |
+
 ## 5. Use Cases und User Stories
 ### 5.1 User Stories
 ### 5.2 Use Cases:
