@@ -154,5 +154,8 @@ Autor: TODO
 ## Sequenzdiagramm
 ## Komponentendiagramm
 ## ER-Diagramm
+
+![alt text](ERM.png)
+
 ## Ressourcenplan
 ## Zeitplan
