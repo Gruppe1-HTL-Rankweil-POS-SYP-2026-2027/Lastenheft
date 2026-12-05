@@ -22,8 +22,6 @@ TODO
 
 TODO: Prio durchgehen
 
-TODO: NFA Requirements
-
 ### A1: Steuerung
 
 Autor: Tobias
@@ -166,17 +164,22 @@ Autor: Tobias
 
 Autor: TODO
 
-![Aktivitätsdiagramm_1.png](Aktivitätsdiagramm_1.png)
+![Diagramme/Aktivitätsdiagramm_1.png](Diagramme/Aktivitätsdiagramm_1.png)
 
-![Aktivitätsdiagramm_2.png](Aktivitätsdiagramm_2.png)
+![Diagramme/Aktivitätsdiagramm_2.png](Diagramme/Aktivitätsdiagramm_2.png)
 
 ## Sequenzdiagramm
+
+Autor: Tobias
+
+![Diagramme/Sequenzdiagramm.png](Diagramme/Sequenzdiagramm.png)
+
 ## Komponentendiagramm
 ## ER-Diagramm
 
 Autor: TODO
 
-![alt text](ERM.png)
+![Diagramme/ERM.png](Diagramme/ERM.png)
 
 ## Ressourcenplan
 ## Zeitplan
