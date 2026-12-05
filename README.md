@@ -149,13 +149,32 @@ Autor: TODO
 | FA-XX | Fehlermeldungen die passieren können, wenn das Backend nicht erreicht werden kann, sollen verständlich sein. | FA | Muss | POS-D| Fehlermeldungen die auftauchen sollen leicht verstanden werden können. |
 | FA-XX | Die Technologie für den Viewer ist frei wählbar, soll aber im README.md begründet werden. | FA | Muss | POS-D| Im README.md steht der grund warum wir die Technologie gewählt haben, welche wir haben. |
 
+### Non Functional Requirements
+
+Autor: Tobias
+
+| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
+|-|-|-|-|-|-|
+|NFA-01| Wenn der Roboter sich bewegt, muss es immer eine Person mit Zugriff auf die Bremse geben. | NFA | Muss | POS-8 | Wenn der Roboter sich bewegt, muss eine Person immer aktiv an der Steuerung stehen, um im Notfall die Bremse (Leertaste, q, STRG+C) betätigen zu können. |
+| NFA-02 | Der Roboter wird nur auf freien Flächen ohne Gefahren von physischen Abstürzen (nicht Programmabsturz) bewegt. | NFA | Muss | POS-8 | Wenn der Roboter gefahren wird, muss von den beaufsichtigenden Personen sichergestellt werden, dass es keine Gefahren gibt, wo der Roboter abstürzen kann (wie Kanten, Treppen, etc.). |
+| NFA-03 | Der Akku des Roboters wird nur mit einem für den Turtlebot3 Burger bestimmten Ladegerät geladen werden. | NFA | Muss | POS-8 | Der Akku wird nicht mit 3rd Party Ladegeräten geladen werden, nur mit einem mitgelieferten Ladegerät für den Turtlebot3 Burger. |
+| NFA-04 | Der Akku des Roboters wird nur unter Beaufsichtigung einer Person geladen, damit im Notfall schnell reagiert werden kann. | NFA | Muss | POS-8 | Während des Ladens muss immer eine Person anwesend sein, die im Fall von Problemen (z.B. Aufblähen des Akkus) eingreifen kann. |
+| NFA-05 | Beschädigte oder aufgeblähte Akkus werden nicht für den Roboter verwendet. | NFA | Muss | Eigen | Vor Verwendung eines Akkus wird dieser auf visuelle Schäden überprüft, wenn dieser in irgendeiner Weise beschädigt ist, wird dieser nicht verwendet und gemeldet. |
+
 ## Use Cases und User Stories
 ## Aktivitätsdiagramm
-![[Aktivitätsdiagramm_1.png]]
-![[Aktivitätsdiagramm_2.png]]
+
+Autor: TODO
+
+![Aktivitätsdiagramm_1.png](Aktivitätsdiagramm_1.png)
+
+![Aktivitätsdiagramm_2.png](Aktivitätsdiagramm_2.png)
+
 ## Sequenzdiagramm
 ## Komponentendiagramm
 ## ER-Diagramm
+
+Autor: TODO
 
 ![alt text](ERM.png)
 
