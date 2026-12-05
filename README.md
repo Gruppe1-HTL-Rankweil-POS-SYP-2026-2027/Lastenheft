@@ -172,7 +172,7 @@ Autor: TODO
 
 Autor: Tobias
 
-![Diagramme/Sequenzdiagramm.png](Diagramme/Sequenzdiagramm.png)
+![Diagramme/sequenzdiagramm.png](Diagramme/sequenzdiagramm.png)
 
 ## Komponentendiagramm
 ## ER-Diagramm
