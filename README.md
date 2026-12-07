@@ -137,17 +137,17 @@ Autor: Alexei
 
 ### D: Viewer
 
-Autor: Vladislav
+Autor: Alexei
 
-| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
-|-|-|-|-|-|-|
-| FA-57 | Der Viewer muss in einem eigenen Repository sein und ohne ROS funktionsfähig sein. | FA | Muss | POS-D| Der Viewer funktioniert auch ohne ROS. |
-| FA-58 | Der Viewer ruft eine Liste von Karten beim Backend ab und zeigt diese an. | FA | Muss | POS-D| Die Kartenliste wird vom Backend abgerufen und im Viewer angezeigt. |
-| FA-59 | Das Raster einer Karte wird grafisch angezeigt und die verschiedenen Zellenarten werden farbisch angezeigt. *(Siehe B1 **TODO: Genaue Aufgabe hinschreiben** *) | FA | Muss | POS-D| Verschieden Zellen (unbekannt, frei und belegt) haben unterschiedliche Farben. |
-| FA-60 | Jede Karte hat verschiedene Parameter, die auch angezeigt werden. Name, Erstellungszeit, Zellgröße und Größe der Karte. | FA | Muss | POS-D| Die verschiedenen Parameter werden im Viewer für jede Karte angezeigt. |
-| FA-61 | Per Schaltfläche oder Taste wird die Liste der Karten aktualisiert. | FA | Muss | POS-D| Nach dem input wird die Liste erneuert. |
-| FA-62 | Fehlermeldungen die passieren können, wenn das Backend nicht erreicht werden kann, sollen verständlich sein. | FA | Muss | POS-D| Fehlermeldungen die auftauchen sollen leicht verstanden werden können. |
-| FA-63 | Die Technologie für den Viewer ist frei wählbar, soll aber im README.md begründet werden. | FA | Muss | POS-D| Im README.md steht der grund warum wir die Technologie gewählt haben, welche wir haben. |
+| ID      | Anforderung                                                                                                                                      | Typ | Priorität | Quelle | Abnahmekriterium                                                                                            |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --- | --------- | ------ | ----------------------------------------------------------------------------------------------------------- |
+| FA-D01  | Der Viewer muss die Liste aller gespeicherten Karten über `GET /maps` vom Backend abrufen und anzeigen.                                          | FA  | Muss      | POS-D  | Nach dem Öffnen des Viewers stehen alle Karten aus `GET /maps` in der Liste.                                |
+| FA-D02  | Wenn eine Karte ausgewählt wird, muss der Viewer ihr Raster grafisch anzeigen: unbekannte, freie und belegte Zellen in unterschiedlichen Farben. | FA  | Muss      | POS-D  | Nach dem Klick auf eine Karte wird sie als Bild angezeigt: unbekannt hellgrau, frei weiß, belegt schwarz.   |
+| FA-D03  | Zur ausgewählten Karte müssen Name, Erstellungszeit, Zellgröße und Größe angezeigt werden.                                                       | FA  | Muss      | POS-D  | Neben der Karte stehen Name, Erstellungszeit, Zellgröße in Metern und Größe (Breite × Höhe).                |
+| FA-D04  | Die Kartenliste muss per Schaltfläche oder Taste aktualisiert werden können.                                                                     | FA  | Muss      | POS-D  | Eine neu gespeicherte Karte erscheint nach einem Klick auf „Aktualisieren“ oder der Taste `R` in der Liste. |
+| FA-D05  | Wenn das Backend nicht erreichbar ist, muss der Viewer eine verständliche Fehlermeldung anzeigen.                                                | FA  | Muss      | POS-D  | Bei gestopptem Backend erscheint die Meldung „Backend nicht erreichbar“. Der Viewer stürzt nicht ab.        |
+| NFA-D01 | Der Viewer muss in einem eigenen GitHub-Repository liegen und ohne ROS lauffähig sein.                                                           | NFA | Muss      | POS-D  | Auf einem Rechner ohne ROS startet der Viewer nach der Anleitung in der README.                             |
+
 
 ### Non Functional Requirements
 
