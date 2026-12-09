@@ -90,21 +90,36 @@ Autor: TODO
 
 Autor: TODO
 
-| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
-|-|-|-|-|-|-|
-| FA-XX | `/scan` und `/odom` sollen als Eingabedaten für Karte benutzt werden. | FA | Muss | POS-B1 | Wenn die Karte aus `/scan` und `/odom` gemacht wird. |
-| FA-XX | Die Karte ist ein Raster und soll aus Zellen gemacht werden, deren größe einstellbar ist. | FA | Muss | POS-B1 | Die Karte wird aus einstellbaren Zellen gemacht. |
-| FA-XX | Jede Zelle kann einen Wert haben. -1 steht für unbekannt, 0 steht für frei und ein wert von 1 - 100 zeigt an wie viel von der Zelle belegt ist. | FA | Muss | POS-B1 | Jede Zelle zeigt den richtigen Wert an. |
-| FA-XX | Jeder gültige Messpunkt wird aus dem Roboter-Koordinatensystem in das Karten-Koordinatensystem umgerechnet. | FA | Muss | POS-B1 | Das Roboter-Koordinatensystem wird ohne Fehler in das Karten-Koordinatensystem umgerechnet. |
-| FA-XX | Für die umrechnung der Koordinatensysteme, werden Position und Ausrichtung (mit der Yaw ansicht) aus der Odometrie verwendet. | FA | Muss | POS-B1 | Die Daten für die umrechnung sind die Position und Ausrichtung von der Yaw ansicht, aus der Odometrie. |
-| FA-XX | Die Zelle die am Messpunkt liegt, ist eine **belegte** Zelle. Die restlichen Zellen zwischen dem Roboter und dem Messpunkt sind **frei**. | FA | Muss | POS-B1 | Nur die Zelle am Messpunkt ist eine belegte Zelle, die restlichen sind frei. |
-| FA-XX | Die Karte wird durchgehen live aktualisiert. | FA | Muss | POS-B1 | Die Karte akutalisiert sich. |
-| FA-XX | Die Karte kann lokal als Bild gespeichert werden. | FA | Muss | POS-B1 | Z.B. per Knopfdruck wird die Karte lokal gespeichert. (z.b. als *CoolesBild.png*) |
-| FA-XX | Die Karte wird unter `/map_baseline` veröffentlicht, damit sie nicht mit `/map` von slam_toolbox kollidiert. | FA | Muss | POS-B1 | Man findet die Karte unter `/map_baseline`. |
-| FA-XX | Es sollen folgende Parameter existieren, Zellgröße, Kartengröße, Kartenursprung, maximale Reichweite und Sendeintervall. | FA | Muss | POS-B1 | Die Parameter existieren und speichern die richtigen Werte. |
-| FA-XX | Die aktuelle Karte wird entweder periodisch oder per Anfrage, durch den `map_uploader`, ans Backend gesendet. | FA | Muss | POS-B1 | Das Backend kriegt die aktuelle Karte. |
+| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium | STATUS |
+|-|-|-|-|-|-|-|
+| FA-B01 | `/scan` und `/odom` sollen als Eingabedaten für Karte benutzt werden. | FA | Muss | POS-B1 | Wenn die Karte aus `/scan` und `/odom` gemacht wird. | [x] |
+| FA-B02 | Die Karte ist ein Raster und soll aus Zellen gemacht werden, deren größe einstellbar ist. | FA | Muss | POS-B1 | Die Karte wird aus einstellbaren Zellen gemacht. | [x] |
+| FA-B03 | Jede Zelle kann einen Wert haben. -1 steht für unbekannt, 0 steht für frei und ein wert von 1 - 100 zeigt an wie viel von der Zelle belegt ist. | FA | Muss | POS-B1 | Jede Zelle zeigt den richtigen Wert an. | [x] |
+| FA-B04 | Jeder gültige Messpunkt wird aus dem Roboter-Koordinatensystem in das Karten-Koordinatensystem umgerechnet. | FA | Muss | POS-B1 | Das Roboter-Koordinatensystem wird ohne Fehler in das Karten-Koordinatensystem umgerechnet. | [x] |
+| FA-B05 | Für die umrechnung der Koordinatensysteme, werden Position und Ausrichtung (mit der Yaw ansicht) aus der Odometrie verwendet. | FA | Muss | POS-B1 | Die Daten für die umrechnung sind die Position und Ausrichtung von der Yaw ansicht, aus der Odometrie. | [x] |
+| FA-B06 | Die Zelle die am Messpunkt liegt, ist eine **belegte** Zelle. Die restlichen Zellen zwischen dem Roboter und dem Messpunkt sind **frei**. | FA | Muss | POS-B1 | Nur die Zelle am Messpunkt ist eine belegte Zelle, die restlichen sind frei. | [x] |
+| FA-B07 | Die Karte wird durchgehen live aktualisiert. | FA | Muss | POS-B1 | Die Karte akutalisiert sich. | [x] |
+| FA-B08 | Die Karte kann lokal als Bild gespeichert werden. | FA | Muss | POS-B1 | per Knopfdruck wird die Karte lokal gespeichert. | [x] |
+| FA-B09 | Die Karte wird unter `/map_baseline` veröffentlicht, damit sie nicht mit `/map` von slam_toolbox kollidiert. | FA | Muss | POS-B1 | Man findet die Karte unter `/map_baseline`. | [] |
+| FA-B010 | Es sollen folgende Parameter existieren, Zellgröße, Kartengröße, Kartenursprung, maximale Reichweite und Sendeintervall. | FA | Muss | POS-B1 | Die Parameter existieren und speichern die richtigen Werte. | [x] |
+| FA-B011 | Die aktuelle Karte wird entweder periodisch oder per Anfrage, durch den `map_uploader`, ans Backend gesendet. | FA | Muss | POS-B1 | Das Backend kriegt die aktuelle Karte. | [] |
 
 **TODO:** Hinweise zur Umsetzung aufschreiben.
+
+### B2: SLAM mit slam_toolbox
+| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium | STATUS |
+|-|-|-|-|-|-|-|
+| FA-B012 |  Die `slam_toolbox` ist in der `Simulation` und am `physischen Roboter` Installiert und Startet. | FA | Muss | POS-B2 | `slam_toolbox` startet in der `Simulation` und am `physischen Roboter`. | [] |
+| FA-B013 |  Die Eingaben sind `/scan` und die `TF-Transformationen`. | FA | Muss | POS-B2 | Als Eingaben wird `/scan` und die `TF-Transformationen` verwendet. | [] |
+| FA-B014 |  Es wird geprüft, ob die Frames `odom`, `base_link` und der `Lidar-Frame?` vorhanden sind. | FA | Muss | POS-B2 | Die Frames `odom`, `base_link` und der `Lidar-Frame` sind  vorhanden. | [] |
+| FA-B015 |  In der Simulation muss `use_sim_time` aktiviert sein; am echten Roboter wird die reale ROS-Zeit verwendet. | FA | Muss | POS-B2 | In der Simulation ist `use_sim_time` aktiviert, am echten Roboter wird die reale ROS-Zeit verwendet. | [] |
+| FA-B016 |  `slam_toolbox` veröffentlicht die Karte als `nav_msgs/OccupancyGrid` auf `/map` | FA | Muss | POS-B2 | `nav_msgs/OccupancyGrid` wird auf `/map` gepublished. | [] |
+| FA-B017 |  Die korrigierte Transformation `map` -> `odom` wird von `slam_toolbox` bereitgestellt. | FA | Muss | POS-B2 | Die korrigierte Transformation `map` -> `odom` wird von `slam_toolbox` bereitgestellt. | [] |
+| FA-B018 |  Zeigt die Karte mit `RViz2` an. Prüft dabei Fixed Frame map und fügt Map, LaserScan und TF hinzu. | FA | Muss | POS-B2 | Map, LaserScan und TF wurde hinzugefügt, außerdem die Prüfung des Fixed Frame map mithilfe eines screenshots und ggf zusätzlicher erklärung belegt. | [] |
+| FA-B019 |  Fahrt eine Route, die an einem Ort vorbeiführt und später in dessen Nähe zurückkehrt. Dokumentiert, ob eine Loop Closure sichtbar wird und wie sie die Karte verändert. | FA | Muss | POS-B2 | Ein Video oder mehrer Bilder mit zusätzlichem Ton oder Text in dem erklärt wird, ob eine Loop Closure sichtbar wird und wie sie die Karte verändert.  | [] |
+| FA-B020 |  Vergleicht die SLAM-Karte aus B2 mit der Odometrie-Baseline aus B1: Wandversatz, geschlossene Ecken, Drift und Kartenqualität. | FA | Muss | POS-B2 | Mit Bildern muss der unterschied zwischen der SLAM-Karte aus B2 und der Odometrie-Baseline aus B1, gezeigt und erläutert werden, besonders Wandversatz, geschlossene Ecken, Drift und Kartenqualität muss dabei herausgehoben werden.  | [] |
+| FA-B021 |  Die finale Karte wird über den Map-Saver gespeichert. Geprüft wird, dass Kartenbild und YAML-Metadaten erzeugt werden. | FA | Muss | POS-B2 | Prüfergebnisse müssen in Forme mehreren Screenshots dargestellt und bewiesen werden.  | [] |
+
 
 ### C: Backend mit FastAPI
 
