@@ -178,6 +178,17 @@ Autor: Tobias
 
 ## 5. Use Cases und User Stories
 ### 5.1 User Stories
+
+Autor: Tobias
+
+| ID | User Story | Use Case ID |
+|---|---|---|
+| US-01 | Als **Bediener des Roboters** möchte ich, dass **Karten erstellt und an das Backend gesendet werden**, damit **diese später wieder angesehen werden können.** | Use Case ID |
+| US-02 | Als **Bediener des Roboters** möchte ich **den Roboter steuern können**, um **eine Karte von einem größeren Bereich zu erstellen.** | Use Case ID |
+| US-03 | Als **Kartenbetrachter** möchte ich **einen Viewer**, um **Karten im Browser anzusehen.** | Use Case ID |
+| US-04 | Als **Bediener des Roboters** möchte ich **einen automatischen Stopp, wenn vor dem Roboter etwas näher als ein einstellbarer Abstand ist**, um **zu verhindern, dass der Roboter durch Kollisionen beim Vorwärtsfahren beschädigt wird.** | Use Case ID |
+| US-05 | Als **Benutzer des Gesamtsystems** möchte ich **für jeden Teil eine Dokumentation**, um **Informationen zu bekommen, wie man die Packages, das Backend und den Viewer benutzt.** | Use Case ID |
+
 ### 5.2 Use Cases:
 ### 5.3 Use Case Diagramm:
 ### 5.4 Use Case Beschreibung:
