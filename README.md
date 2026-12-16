@@ -107,6 +107,9 @@ Autor: Vladislav
 **TODO:** Hinweise zur Umsetzung aufschreiben.
 
 ### B2: SLAM mit slam_toolbox
+
+Author: Christof
+
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium | STATUS |
 |-|-|-|-|-|-|-|
 | FA-B012 |  Die `slam_toolbox` ist in der `Simulation` und am `physischen Roboter` Installiert und Startet. | FA | Muss | POS-B2 | `slam_toolbox` startet in der `Simulation` und am `physischen Roboter`. | [] |
@@ -225,6 +228,10 @@ Autor: Tobias
 ![Diagramme/sequenzdiagramm.png](Diagramme/sequenzdiagramm.png)
 
 ## Komponentendiagramm
+
+Autor: Christof
+![Diagramme/ComponentDiagram.png](Diagramme/ComponentDiagram.png)
+
 ## ER-Diagramm
 
 Autor: Vladislav
