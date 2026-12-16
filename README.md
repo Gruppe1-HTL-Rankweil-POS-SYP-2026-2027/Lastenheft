@@ -301,24 +301,53 @@ Autor: Tobias
 
 #### Use Case 3:
 
-TODO
-
+Author: Alexei
 - ID
     - UC-03
 - Name
-    - Viewer im Browser
+    - Karte im Browser ansehen
 - Akteure
     - Kartenbetrachter
 - Ziel
-    - Eine Karte im Browser anzusehen
+    - Der Akteur Kartenbetrachter will eine gespeicherte Karte im Browser ansehen
 - Vorbedingungen
+    - Das Backend läuft
+    - Der Viewer ist gestartet und kennt die Backend-Adresse
 - Auslöser
+    - Der Kartenbetrachter öffnet den Viewer im Browser
 - Hauptablauf
+    1. Der Viewer sendet GET /maps an das Backend
+    2. Das Backend gibt 200 OK mit der Liste aller Karten (ohne Rasterdaten) zurück
+    3. Der Viewer zeigt die Kartenliste an
+    4. Der Kartenbetrachter wählt eine Karte aus
+    5. Der Viewer sendet GET /maps/{id} an das Backend
+    6. Das Backend gibt 200 OK mit Metadaten und Rasterdaten zurück
+    7. Der Viewer zeichnet das Raster (unbekannt hellgrau, frei weiß, belegt schwarz)
+    8. Der Viewer zeigt Name, Erstellungszeit, Zellgröße und Größe an
 - Alternativ- und Fehlerabläufe
+    - 1\. Backend nicht erreichbar (auch bei Schritt 5):
+        - 1\. Der Viewer zeigt „Backend nicht erreichbar“ an und stürzt nicht ab
+    - 2\. Keine Karten gespeichert:
+        - 1\. Der Viewer zeigt eine leere Liste an
+    - 4\. Der Kartenbetrachter klickt „Aktualisieren“ oder drückt die Taste `R`:
+        - 1\. Weiter bei Schritt 1
+    - 6\. Die Karte wurde inzwischen gelöscht:
+        - 1\. Das Backend gibt 404 Not Found zurück
+        - 2\. Der Viewer zeigt eine Fehlermeldung an
 - Nachbedingung
+    - Die ausgewählte Karte wird angezeigt, die Daten im Backend bleiben unverändert
 - Zugehörige Requirements
+    - Schritt 1-3: FA-51, FA-68
+    - Schritt 5-7: FA-52, FA-69
+    - Schritt 8: FA-70
+    - Fehler 1: FA-72
+    - Alternativ 4: FA-71
+    - Fehler 6: FA-59
+    - Allgemein: NFA-04
 
 #### Use Case 4:
+
+TODO
 
 - ID
 - Name
