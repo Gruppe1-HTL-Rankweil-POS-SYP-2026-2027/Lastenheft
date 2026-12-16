@@ -418,6 +418,10 @@ Autor: Tobias
 ![Diagramme/sequenzdiagramm.png](Diagramme/sequenzdiagramm.png)
 
 ## Komponentendiagramm
+
+Autor: Christof
+![Diagramme/ComponentDiagram.png](Diagramme/ComponentDiagram.png)
+
 ## ER-Diagramm
 
 Autor: Vladislav
