@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36">
   <diagram id="5f0bae14-7c28-e335-631c-24af17079c00" name="Seite-1">
-    <mxGraphModel dx="2769" dy="911" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" background="none" math="0" shadow="0">
+    <mxGraphModel dx="2074" dy="537" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" background="none" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -93,6 +93,9 @@
         </mxCell>
         <mxCell id="ORNMWkdk681b56fjepOu-33" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="/camera" vertex="1">
           <mxGeometry height="30" width="60" x="-150" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="3X35dmWYbzYE2oGKCfqY-1" edge="1" parent="1" source="ORNMWkdk681b56fjepOu-34" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Verdana;fontSize=12;fontColor=default;labelBackgroundColor=none;startArrow=none;startFill=0;endArrow=none;endFill=0;" target="ORNMWkdk681b56fjepOu-28">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="ORNMWkdk681b56fjepOu-34" parent="1" style="shape=component;align=left;spacingLeft=36;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;html=1;" value="motor_controller" vertex="1">
           <mxGeometry height="60" width="150" x="-60" y="455" as="geometry" />
