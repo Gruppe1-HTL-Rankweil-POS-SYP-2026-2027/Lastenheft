@@ -425,11 +425,17 @@ Autor: Tobias
 Autor: Christof
 ![Diagramme/ComponentDiagram.png](Diagramme/ComponentDiagram.png)
 
-## ER-Diagramm
+## ERM & RM
+
+### ERM
 
 Autor: Vladislav
 
 ![Diagramme/ERM.png](Diagramme/ERM.png)
+
+### RM
+
+![Diagramme/RM.png](Diagramme/RM.png)
 
 ## Ressourcenplan und Zeitplan
 
@@ -439,16 +445,20 @@ Autor: Vladislav
 |---|---|---|---|---|---|---|
 | AP-01 | Steuerung für Roboter implementieren | Roboter kann durch Tastatur inputs gesteuert und gestoppt werden | 5 | 1 Woche | - | Tobias |
 | AP-02 | Topics abonnieren (/cmd_vel_key & /scan) und überprüfte Werte veröffentlichen (geometry_msgs/Twists auf /cmd_vel) | Daten werden richtig empfangen und veröffentlicht | 3 | 4 Tage | AP-01 | Tobias |
-| AP-03 | Lidar Werte live im Terminal anzeigen | Alle Werte werden im Terminal angezeigt und aktualisiert | 5 | 1 Woche| - | Vladislav |
-| AP-04 | Kamerabild in einem Fenster anzeigen | Es wird einmal pro Sekunde ein Bild von der Kamera angezeigt | 3 | 4 Tage | - | Vladislav |
-| AP-05 | Karte aus /scan und /odom erstellen. | Karte wird auf /map_baseline veröffentlicht | 15 | 3 Wochen | AP-03 | Christof |
-| AP-06 | Karte lokal als Bild speichern | Karte wird als PNG gespeichert | 1 | 1 Tag | AP-05 | Christof |
-| AP-07 | Der Roboter erstellt eine Karte mit seiner angezeigten Position | Mit funktionierendem scan-matching werden eine Karte erstellt und seine Position in der Karte angezeigt | 10 | 2 Wochen | - | Christof |
-| AP-08 | Karte mit RViz2 anzeigen | Karte wird mit RViz2 angezeigt, währenddessen wird map geprüft zuletzt werden Map und LaserScan zu TF hinzugefügt | 3 | 4 Tage | AP-07 | Christof |
-| AP-09 | REST-Endpunkt GET /maps/id | Gibt Karte mit Status 200, und Fehler mit 404 | 3 | 4 Tage | - | Alexei |
-| AP-10 | API-Schlüssel für POST /maps und DELETE /maps/id | Ohne Schlüssel oder mit falschem Schlüssel kommt 401 | 2 | 3 Tage | - | Alexei |
-| AP-11 | Ausgewählte Karte im Viewer anzeigen | Unbekanntes Feld grau, frei weiß und belegt schwarz | 3 | 4 Tage | AP-09 | Alexei |
-| AP-12 | Fehlermeldung im Viewer wenn Backend nicht erreichbar ist | Viewer zeigt an "Backend nicht erreichbar" anstatt abzustürzen | 2 | 3 Tage | AP-11 | Alexei |
+| AP-03 | 
+| AP-04 |
+| AP-05 | Lidar Werte live im Terminal anzeigen | Alle Werte werden im Terminal angezeigt und aktualisiert | 5 | 1 Woche| - | Vladislav |
+| AP-06 | Kamerabild in einem Fenster anzeigen | Es wird einmal pro Sekunde ein Bild von der Kamera angezeigt | 3 | 4 Tage | - | Vladislav |
+| AP-07 |
+| AP-08 |
+| AP-09 | Karte aus /scan und /odom erstellen. | Karte wird auf /map_baseline veröffentlicht | 15 | 3 Wochen | AP-05 | Christof |
+| AP-10 | Karte lokal als Bild speichern | Karte wird als PNG gespeichert | 1 | 1 Tag | AP-09 | Christof |
+| AP-11 | Der Roboter erstellt eine Karte mit seiner angezeigten Position | Mit funktionierendem scan-matching werden eine Karte erstellt und seine Position in der Karte angezeigt | 10 | 2 Wochen | - | Christof |
+| AP-12 | Karte mit RViz2 anzeigen | Karte wird mit RViz2 angezeigt, währenddessen wird map geprüft zuletzt werden Map und LaserScan zu TF hinzugefügt | 3 | 4 Tage | AP-11 | Christof |
+| AP-13 | REST-Endpunkt GET /maps/id | Gibt Karte mit Status 200, und Fehler mit 404 | 3 | 4 Tage | - | Alexei |
+| AP-14 | API-Schlüssel für POST /maps und DELETE /maps/id | Ohne Schlüssel oder mit falschem Schlüssel kommt 401 | 2 | 3 Tage | - | Alexei |
+| AP-15 | Ausgewählte Karte im Viewer anzeigen | Unbekanntes Feld grau, frei weiß und belegt schwarz | 3 | 4 Tage | AP-13 | Alexei |
+| AP-16 | Fehlermeldung im Viewer wenn Backend nicht erreichbar ist | Viewer zeigt an "Backend nicht erreichbar" anstatt abzustürzen | 2 | 3 Tage | AP-15 | Alexei |
 
 
 ### Ressourcenplan
