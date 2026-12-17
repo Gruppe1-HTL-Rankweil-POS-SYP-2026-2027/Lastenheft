@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36">
   <diagram id="5f0bae14-7c28-e335-631c-24af17079c00" name="Seite-1">
-    <mxGraphModel dx="3395" dy="1275" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" background="none" math="0" shadow="0">
+    <mxGraphModel dx="2074" dy="537" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" background="none" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -11,7 +11,7 @@
           <mxGeometry height="460" width="1213.75" x="-313.75" y="340" as="geometry" />
         </mxCell>
         <mxCell id="ORNMWkdk681b56fjepOu-1" parent="1" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12" value="Webbrowser" vertex="1">
-          <mxGeometry height="145" width="370" x="990" y="350" as="geometry" />
+          <mxGeometry height="135" width="270" x="990" y="350" as="geometry" />
         </mxCell>
         <mxCell id="39150e848f15840c-2" parent="1" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12" value="&lt;div&gt;Backend Server&lt;/div&gt;" vertex="1">
           <mxGeometry height="260" width="550" x="580" y="10" as="geometry" />
@@ -44,7 +44,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="ORNMWkdk681b56fjepOu-5" parent="1" style="shape=component;align=left;spacingLeft=36;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;html=1;" value="map_viewer" vertex="1">
-          <mxGeometry height="60" width="120" x="1100" y="395" as="geometry" />
+          <mxGeometry height="60" width="120" x="1080" y="395" as="geometry" />
         </mxCell>
         <mxCell id="ORNMWkdk681b56fjepOu-7" parent="1" style="shape=component;align=left;spacingLeft=36;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;html=1;" value="camera_sender" vertex="1">
           <mxGeometry height="60" width="140" x="-190" y="83" as="geometry" />
@@ -94,6 +94,9 @@
         <mxCell id="ORNMWkdk681b56fjepOu-33" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="/camera" vertex="1">
           <mxGeometry height="30" width="60" x="-150" y="195" as="geometry" />
         </mxCell>
+        <mxCell id="3X35dmWYbzYE2oGKCfqY-1" edge="1" parent="1" source="ORNMWkdk681b56fjepOu-34" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Verdana;fontSize=12;fontColor=default;labelBackgroundColor=none;startArrow=none;startFill=0;endArrow=none;endFill=0;" target="ORNMWkdk681b56fjepOu-28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
         <mxCell id="ORNMWkdk681b56fjepOu-34" parent="1" style="shape=component;align=left;spacingLeft=36;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;html=1;" value="motor_controller" vertex="1">
           <mxGeometry height="60" width="150" x="-60" y="455" as="geometry" />
         </mxCell>
@@ -117,9 +120,6 @@
         </mxCell>
         <mxCell id="ORNMWkdk681b56fjepOu-40" parent="1" style="shape=component;align=left;spacingLeft=36;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;html=1;" value="camera_viewer" vertex="1">
           <mxGeometry height="60" width="150" x="-240" y="455" as="geometry" />
-        </mxCell>
-        <mxCell id="ORNMWkdk681b56fjepOu-42" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div&gt;noch Bauer fragen ob ok, wenn man das ohne ROS und Topic sondern einfach über Website macht von RPI.&lt;/div&gt;&lt;div&gt;Dann kann jeder im Schul Wlan ohne ROS cam footage anschauen, mit passwort.&lt;/div&gt;" vertex="1">
-          <mxGeometry height="120" width="160" x="-240" y="530" as="geometry" />
         </mxCell>
         <mxCell id="ORNMWkdk681b56fjepOu-44" edge="1" parent="1" source="ORNMWkdk681b56fjepOu-43" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Verdana;fontSize=12;fontColor=default;labelBackgroundColor=none;startArrow=none;startFill=0;endArrow=none;endFill=0;" target="ORNMWkdk681b56fjepOu-28">
           <mxGeometry relative="1" as="geometry" />
@@ -184,9 +184,6 @@
         </mxCell>
         <mxCell id="ORNMWkdk681b56fjepOu-65" edge="1" parent="1" source="ORNMWkdk681b56fjepOu-62" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.151;entryY=0.505;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Verdana;fontSize=12;fontColor=default;labelBackgroundColor=none;startArrow=none;startFill=0;endArrow=none;endFill=0;" target="ORNMWkdk681b56fjepOu-64">
           <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="ORNMWkdk681b56fjepOu-66" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Ist SQLight eine DB eigentlich nicht oder? Las zu MariaDB ändern" vertex="1">
-          <mxGeometry height="30" width="230" x="850" y="55" as="geometry" />
         </mxCell>
         <mxCell id="ORNMWkdk681b56fjepOu-68" edge="1" parent="1" source="ORNMWkdk681b56fjepOu-67" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Verdana;fontSize=12;fontColor=default;labelBackgroundColor=none;startArrow=none;startFill=0;endArrow=none;endFill=0;" target="39150e848f15840c-7">
           <mxGeometry relative="1" as="geometry" />
