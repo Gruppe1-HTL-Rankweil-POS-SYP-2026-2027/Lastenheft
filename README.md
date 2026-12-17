@@ -504,24 +504,32 @@ Autor: Vladislav
 Autor: Vladislav, Tobias (AP-17 - AP-25)
 Co-Autoren: Alexei, Christof
 
+#### Arbeitspakete-POS
+
 | ID | Arbeitspaket | Fertig-Kriterium | Aufwand (h) | Dauer | Abhängig von | Verantwortlich |
 |---|---|---|---|---|---|---|
-| AP-01 | Steuerung für Roboter implementieren | Roboter kann durch Tastatur inputs gesteuert und gestoppt werden | 5 | 1 Woche | - | Tobias |
-| AP-02 | Tasteneingaben erkennen | Tasteneingaben im Terminal erkennen und eingeben ohne Enter drücken zu müssen | 2 | 1 Tag | - | Tobias |
-| AP-03 | Topics abonnieren (/cmd_vel_key & /scan) und überprüfte Werte veröffentlichen (geometry_msgs/Twists auf /cmd_vel) | Daten werden richtig empfangen und veröffentlicht | 3 | 4 Tage | AP-01 | Tobias | 
-| AP-04 | Hindernisstopp im motor_controller: Vorwärtsfahrt sperren, wenn ±30° vor dem Roboter ein Hindernis<br>  näher als der einstellbare Abstand ist | Bei Hindernis unter dem Abstand fährt der Roboter nicht vorwärts, Drehen und Rückwärtsfahren gehen<br>  weiterhin | 4 | 4 Tage | AP-02 | Tobias |
-| AP-05 | Lidar Werte live im Terminal anzeigen | Alle Werte werden im Terminal angezeigt und aktualisiert | 5 | 1 Woche| - | Vladislav |
-| AP-06 | Kamerabild in einem Fenster anzeigen | Es wird einmal pro Sekunde ein Bild von der Kamera angezeigt | 3 | 4 Tage | - | Vladislav |
-| AP-07 |Ungültige Messwerte werden ignoriert | Ungültige Messwerte (inf, NaN, Werte außerhalb  range_min/range_max) werden nicht im Terminal angezeigt, sie werten ersetzt mit **None** | 1 | 1 Tag | Vladislav |
-| AP-08 | Zeigt einmal pro Sekunde ein Bild in einem Fenster falls Bildquelle vorhanden | Es wird einmal pro Sekunde das Kammera Bild gezeigt | 2 | 1 Woche | - | Vladislav |
-| AP-09 | Karte aus /scan und /odom erstellen | Karte wird auf /map_baseline veröffentlicht | 15 | 3 Wochen | AP-05 | Christof |
-| AP-10 | Karte lokal als Bild speichern | Karte wird als PNG gespeichert | 1 | 1 Tag | AP-09 | Christof |
-| AP-11 | Der Roboter erstellt eine Karte mit seiner angezeigten Position | Mit funktionierendem scan-matching werden eine Karte erstellt und seine Position in der Karte angezeigt | 10 | 2 Wochen | - | Christof |
-| AP-12 | Karte mit RViz2 anzeigen | Karte wird mit RViz2 angezeigt, währenddessen wird map geprüft zuletzt werden Map und LaserScan zu TF hinzugefügt | 3 | 4 Tage | AP-11 | Christof |
-| AP-13 | REST-Endpunkt GET /maps/id | Gibt Karte mit Status 200, und Fehler mit 404 | 3 | 4 Tage | - | Alexei |
-| AP-14 | API-Schlüssel für POST /maps und DELETE /maps/id | Ohne Schlüssel oder mit falschem Schlüssel kommt 401 | 2 | 3 Tage | - | Alexei |
-| AP-15 | Ausgewählte Karte im Viewer anzeigen | Unbekanntes Feld grau, frei weiß und belegt schwarz | 3 | 4 Tage | AP-13 | Alexei |
-| AP-16 | Fehlermeldung im Viewer wenn Backend nicht erreichbar ist | Viewer zeigt an "Backend nicht erreichbar" anstatt abzustürzen | 2 | 3 Tage | AP-15 | Alexei |
+| AP-01 | Steuerung für Roboter implementieren (FA-02 - FA-07 & FA-10 - FA-12) | Roboter kann durch Tastatur inputs gesteuert und gestoppt werden | 5 | 1 Woche | - | Tobias |
+| AP-02 | Tasteneingaben erkennen (FA-01) | Tasteneingaben im Terminal erkennen und eingeben ohne Enter drücken zu müssen | 2 | 1 Woche | - | Tobias |
+| AP-03 | Topics abonnieren (/cmd_vel_key & /scan) und überprüfte Werte veröffentlichen (geometry_msgs/Twists auf /cmd_vel) (FA-15, FA-16 & FA-17, FA-18) | Daten werden richtig empfangen und veröffentlicht | 3 | 1 Woche | AP-01 | Tobias | 
+| AP-04 | Hindernisstopp im motor_controller: Vorwärtsfahrt sperren, wenn ±30° vor dem Roboter ein Hindernis näher als der einstellbare Abstand ist (FA-21, FA-22) | Bei Hindernis unter dem Abstand fährt der Roboter nicht vorwärts, Drehen und Rückwärtsfahren gehen weiterhin | 4 | 1 Woche | AP-02 | Tobias |
+| AP-05 | Lidar Werte live im Terminal anzeigen (FA-24, FA-25) | Alle Werte werden im Terminal angezeigt und aktualisiert | 5 | 1 Woche| - | Vladislav |
+| AP-06 |Ungültige Messwerte werden ignoriert (FA-27) | Ungültige Messwerte (inf, NaN, Werte außerhalb  range_min/range_max) werden nicht im Terminal angezeigt, sie werten ersetzt mit **None** | 1 | 1 Woche | AP-05 | Vladislav |
+| AP-07 | Kamerabild im Viewer anzeigen (FA-28) | Es wird einmal pro Sekunde ein Bild von der Kamera angezeigt | 3 | 1 Woche | - | Vladislav |
+| AP-08 | Kamerabild speichern (FA-30) | Mithilfe eines Knopfdrucks im Viewer kann ein Bild gespeichert werden | 2 | 1 Woche | - | Vladislav |
+| AP-09 | Karte aus /scan und /odom erstellen (FA-31) | Karte wird auf /map_baseline veröffentlicht | 15 | 3 Wochen | AP-05 | Christof |
+| AP-10 | Karte lokal als Bild speichern (FA-38) | Karte wird als PNG gespeichert | 1 | 1 Woche | AP-09 | Christof |
+| AP-11 | Der Roboter erstellt eine Karte mit seiner angezeigten Position (FA-42, FA-49) | Mit funktionierendem scan-matching wird eine Karte erstellt und die Position des Roboters wird in der Karte angezeigt | 10 | 2 Wochen | - | Christof |
+| AP-12 | Karte mit RViz2 anzeigen (FA-48) | Karte wird mit RViz2 angezeigt, währenddessen wird map geprüft zuletzt werden Map und LaserScan zu TF hinzugefügt | 3 | 1 Woche | AP-11 | Christof |
+| AP-13 | REST-Endpunkt GET /maps/id (Fa-54) | Gibt Karte mit Status 200, und Fehler mit 404 | 3 | 1 Woche | - | Alexei |
+| AP-14 | API-Schlüssel für POST /maps und DELETE /maps/id (FA-63) | Ohne Schlüssel oder mit falschem Schlüssel kommt 401 | 2 | 1 Woche | - | Alexei |
+| AP-15 | Ausgewählte Karte im Viewer anzeigen (FA-71) | Unbekanntes Feld grau, frei weiß und belegt schwarz | 3 | 1 Woche | AP-13 | Alexei |
+| AP-16 | Fehlermeldung im Viewer wenn Backend nicht erreichbar ist (FA-74) | Viewer zeigt an "Backend nicht erreichbar" anstatt abzustürzen | 2 | 1 Woche | AP-15 | Alexei |
+
+
+#### Arbeitspakete-SYP
+
+| ID | Arbeitspaket | Fertig-Kriterium | Aufwand (h) | Dauer | Abhängig von | Verantwortlich |
+|---|---|---|---|---|---|---|
 | AP-17 | Lastenheft Requirements | Im Lastenheft gibt es mindestens 10 Requirements und 5 Non-Functional Requirements, verteilt über die 4 POS Teile (A, B, C, D) oder selbst erfunden | 20 | 4 Wochen | - | Alle |
 | AP-18 | Lastenheft User Stories | Im Lastenheft gibt es mindestens 5 User Stories | 2 | 1 Tag | - | Tobias |
 | AP-19 | Lastenheft Use Cases & Use Case Diagramm |  Im Lastenheft gibt es mindestens 5 Use Cases zu den User Stories | 5 | 1 Woche | AP-18 | Tobias, Alexei, Christof |
