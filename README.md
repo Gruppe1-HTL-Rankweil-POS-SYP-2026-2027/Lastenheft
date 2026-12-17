@@ -450,7 +450,7 @@ Autor: Vladislav
 | AP-05 | Lidar Werte live im Terminal anzeigen | Alle Werte werden im Terminal angezeigt und aktualisiert | 5 | 1 Woche| - | Vladislav |
 | AP-06 | Kamerabild in einem Fenster anzeigen | Es wird einmal pro Sekunde ein Bild von der Kamera angezeigt | 3 | 4 Tage | - | Vladislav |
 | AP-07 |
-| AP-08 |
+| AP-08 | Zeigt einmal pro Sekunde ein Bild in einem Fenster falls Bildquelle vorhanden | Es wird einmal pro Sekunde das Kammera Bild gezeigt. | 2 | 1 Woche | -- | Vladislav |
 | AP-09 | Karte aus /scan und /odom erstellen. | Karte wird auf /map_baseline veröffentlicht | 15 | 3 Wochen | AP-05 | Christof |
 | AP-10 | Karte lokal als Bild speichern | Karte wird als PNG gespeichert | 1 | 1 Tag | AP-09 | Christof |
 | AP-11 | Der Roboter erstellt eine Karte mit seiner angezeigten Position | Mit funktionierendem scan-matching werden eine Karte erstellt und seine Position in der Karte angezeigt | 10 | 2 Wochen | - | Christof |
