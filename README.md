@@ -501,7 +501,7 @@ Autor: Vladislav
 
 ### Arbeitspakete
 
-Autor: Vladislav
+Autor: Vladislav, Tobias (AP-17 - AP-25)
 Co-Autoren: Alexei, Christof
 
 | ID | Arbeitspaket | Fertig-Kriterium | Aufwand (h) | Dauer | Abhängig von | Verantwortlich |
@@ -522,7 +522,16 @@ Co-Autoren: Alexei, Christof
 | AP-14 | API-Schlüssel für POST /maps und DELETE /maps/id | Ohne Schlüssel oder mit falschem Schlüssel kommt 401 | 2 | 3 Tage | - | Alexei |
 | AP-15 | Ausgewählte Karte im Viewer anzeigen | Unbekanntes Feld grau, frei weiß und belegt schwarz | 3 | 4 Tage | AP-13 | Alexei |
 | AP-16 | Fehlermeldung im Viewer wenn Backend nicht erreichbar ist | Viewer zeigt an "Backend nicht erreichbar" anstatt abzustürzen | 2 | 3 Tage | AP-15 | Alexei |
-
+| AP-17 | Lastenheft Requirements | Im Lastenheft gibt es mindestens 10 Requirements und 5 Non-Functional Requirements, verteilt über die 4 POS Teile (A, B, C, D) oder selbst erfunden | 20 | 4 Wochen | - | Alle |
+| AP-18 | Lastenheft User Stories | Im Lastenheft gibt es mindestens 5 User Stories | 2 | 1 Tag | - | Tobias |
+| AP-19 | Lastenheft Use Cases & Use Case Diagramm |  Im Lastenheft gibt es mindestens 5 Use Cases zu den User Stories | 5 | 1 Woche | AP-18 | Tobias, Alexei, Christof |
+| AP-20 | Lastenheft Komponentendiagramm | Im Lastenheft gibt es ein vollständiges Komponentendiagramm des ganzen Systems (Roboter, ROS2 Nodes & Packages, Backend, Viewer) | 3 | 1 Woche | - | Christof |
+| AP-21 | Lastenheft Aktivitätsdiagramm | Im Lastenheft gibt es ein vollständiges Aktivitätsdiagramm zu Karte erstellen und an das Backend übertragen | 3 | 1 Woche | - | Alexei |
+| AP-22 | Lastenheft Sequenzdiagramm | Im Lastenheft gibt es ein vollständiges Sequenzdiagramm zu Roboter per Tastatur steuern | 3 | 1 Woche | - | Tobias |
+| AP-23 | Lastenheft ERM und RM | Im Lastenheft gibt es ein vollständiges ERM und RM Diagramm der Datenbank. | 2 | 1 Woche | - | Vladislav |
+| AP-24 | Lastenheft Arbeitspakete | Im Lastenheft gibt es mindestens 10 konkrete Arbeitspakete | 8 | 1 Woche | AP-17 | Alle |
+| AP-25 | Lastenheft Ressourcenplan | Im Lastenheft gibt es einen vollständigen Ressourcenplan | 3 | 1 Woche | AP-24 | Alexei |
+| AP-26 | Lastenheft Zeitplan | Im Lastenheft gibt es einen vollständigen Zeitplan, mit allen Arbeitspaketen aus AP-24 und Meilensteinen | 3 | 1 Woche | AP-24 | Tobias, Alexei |
 
 ### Ressourcenplan
 
