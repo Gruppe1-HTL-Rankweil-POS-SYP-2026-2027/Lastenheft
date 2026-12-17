@@ -445,11 +445,11 @@ Autor: Vladislav
 |---|---|---|---|---|---|---|
 | AP-01 | Steuerung für Roboter implementieren | Roboter kann durch Tastatur inputs gesteuert und gestoppt werden | 5 | 1 Woche | - | Tobias |
 | AP-02 | Topics abonnieren (/cmd_vel_key & /scan) und überprüfte Werte veröffentlichen (geometry_msgs/Twists auf /cmd_vel) | Daten werden richtig empfangen und veröffentlicht | 3 | 4 Tage | AP-01 | Tobias |
-| AP-03 | 
-| AP-04 | Hindernisstopp im motor_controller: Vorwärtsfahrt sperren, wenn ±30° vor dem Roboter ein Hindernis<br>  näher als der einstellbare Abstand ist | Bei Hindernis unter dem Abstand fährt der Roboter nicht vorwärts, Drehen und Rückwärtsfahren gehen<br>  weiterhin | 4           | 4 Tage   | AP-02        | Tobias         |
+| AP-03 | Topics abonnieren (/cmd_vel_key & /scan) und überprüfte Werte veröffentlichen (geometry_msgs/Twists auf /cmd_vel) | Daten werden richtig empfangen und veröffentlicht | 3 | 4 Tage | AP-01 | Tobias | 
+| AP-04 | Hindernisstopp im motor_controller: Vorwärtsfahrt sperren, wenn ±30° vor dem Roboter ein Hindernis<br>  näher als der einstellbare Abstand ist | Bei Hindernis unter dem Abstand fährt der Roboter nicht vorwärts, Drehen und Rückwärtsfahren gehen<br>  weiterhin | 4 | 4 Tage | AP-02 | Tobias |
 | AP-05 | Lidar Werte live im Terminal anzeigen | Alle Werte werden im Terminal angezeigt und aktualisiert | 5 | 1 Woche| - | Vladislav |
 | AP-06 | Kamerabild in einem Fenster anzeigen | Es wird einmal pro Sekunde ein Bild von der Kamera angezeigt | 3 | 4 Tage | - | Vladislav |
-| AP-07 |
+| AP-07 |Ungültige Messwerte werden ignoriert | Ungültige Messwerte (inf, NaN, Werte außerhalb  range_min/range_max) werden nicht im Terminal angezeigt, sie werten ersetzt mit **None** | 1 | 1 Tag | Vladislav |
 | AP-08 | Zeigt einmal pro Sekunde ein Bild in einem Fenster falls Bildquelle vorhanden | Es wird einmal pro Sekunde das Kammera Bild gezeigt. | 2 | 1 Woche | -- | Vladislav |
 | AP-09 | Karte aus /scan und /odom erstellen. | Karte wird auf /map_baseline veröffentlicht | 15 | 3 Wochen | AP-05 | Christof |
 | AP-10 | Karte lokal als Bild speichern | Karte wird als PNG gespeichert | 1 | 1 Tag | AP-09 | Christof |
