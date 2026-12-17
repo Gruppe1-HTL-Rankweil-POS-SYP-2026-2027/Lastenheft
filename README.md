@@ -191,7 +191,9 @@ Autor: Tobias
 | NFA-09 | Beschädigte oder aufgeblähte Akkus werden nicht für den Roboter verwendet. | NFA | Muss | Eigen | Vor Verwendung eines Akkus wird dieser auf visuelle Schäden überprüft, wenn dieser in irgendeiner Weise beschädigt ist, wird dieser nicht verwendet und gemeldet. |
 | NFA-10 | Es muss für jeden Teil des Systems eine für **Benutzer** ausgelegt Dokumentation in **readme.md** des Repos geben. | NFA | Muss | Eigen | In jedem Repo gibt es eine Dokumentation im readme.md, dessen Fokus auf Ausführung des Systems liegt. |
 | NFA-11 | Es soll für jeden Teil des Systems eine für **Developer** ausgelegt Dokumentation in dem **/docs** Ordner des Repos geben. | NFA | Soll | Eigen | In jedem Repo soll es eine Dokumentation im **/docs** Ordner geben, dessen Fokus auf der Entwicklung und der Funktionsweise des Systems liegt. |
+
 ## Use Cases und User Stories
+
 ### User Stories
 
 Autor: Tobias
@@ -319,7 +321,7 @@ Kurzbeschreibung: Der **Bediener** fährt den Roboter per Tastatur die von **key
 
 Autor: Alexei
 
-Kurzbeschreibung: Der Kartenbetrachter öffnet den Viewer im Browser, der automatisch Karten aus dem Backend zeigt und bei Auswahl genauer anschauen lässt.
+Kurzbeschreibung: Der **Kartenbetrachter** öffnet den Viewer im Browser, der automatisch Karten aus dem Backend zeigt und bei Auswahl genauer anschauen lässt.
 
 - ID
     - UC-03
@@ -328,7 +330,7 @@ Kurzbeschreibung: Der Kartenbetrachter öffnet den Viewer im Browser, der automa
 - Akteure
     - Kartenbetrachter
 - Ziel
-    - Der Akteur Kartenbetrachter will eine gespeicherte Karte im Browser ansehen
+    - Der Akteur **Kartenbetrachter** will eine gespeicherte Karte im Browser ansehen
 - Vorbedingungen
     - Das Backend läuft
     - Der Viewer ist gestartet und kennt die Backend-Adresse
@@ -366,9 +368,10 @@ Kurzbeschreibung: Der Kartenbetrachter öffnet den Viewer im Browser, der automa
 
 #### Use Case 4:
 
-Autor: Tobias und Alexei
+Autor: Tobias
+Co-Autor: Alexei
 
-Kurzbeschreibung: Der Bediener des Roboters sieht live die Lidar-Werte und die zurückgelegte Strecke im Terminal
+Kurzbeschreibung: Der **Bediener des Roboters** sieht live die Lidar-Werte und die zurückgelegte Strecke im Terminal
 
 - ID
     - UC-04
@@ -377,7 +380,7 @@ Kurzbeschreibung: Der Bediener des Roboters sieht live die Lidar-Werte und die z
 - Akteure
     - Bediener des Roboters
 - Ziel
-    - Der Bediener des Roboters will die Lidar-Werte und zurückgelegte Strecke im Terminal sehen.
+    - Der Akteur **Bediener des Roboters** will die Lidar-Werte und zurückgelegte Strecke im Terminal sehen.
 - Vorbedingungen
     - Verbindung mit dem Roboter
 - Auslöser
@@ -403,7 +406,7 @@ Kurzbeschreibung: Der Bediener des Roboters sieht live die Lidar-Werte und die z
 
 Autor: Tobias
 
-Kurzbeschreibung: Ein Benutzer hat für jeden Teil des Systems eine Dokumentation.
+Kurzbeschreibung: Ein **Benutzer** hat für jeden Teil des Systems eine Dokumentation.
 
 - ID
     - UC-05
@@ -412,7 +415,7 @@ Kurzbeschreibung: Ein Benutzer hat für jeden Teil des Systems eine Dokumentatio
 - Akteure
     - Benutzer
 - Ziel
-    - Der Benutzer hat ugZriff auf die Dokumentation für einen oder mehrere Teile des Systems.
+    - Der Akteur **Benutzer** hat Zugriff auf die Dokumentation für einen oder mehrere Teile des Systems.
 - Vorbedingungen
 - Auslöser
     - Der **Benutzer** will eine Dokumentation haben.
@@ -440,7 +443,7 @@ Kurzbeschreibung: Ein Developer hat für jeden Teil des Systems eine Dokumentati
 - Akteure
     - Developer
 - Ziel
-    - Der Developer hat Zugriff auf die Dokumentation für einen oder mehrere Teile des Systems.
+    - Der Akteur **Developer** hat Zugriff auf die Dokumentation für einen oder mehrere Teile des Systems.
 - Vorbedingungen
     - Internetverbindung
     - Github ist erreichbar
@@ -459,11 +462,12 @@ Kurzbeschreibung: Ein Developer hat für jeden Teil des Systems eine Dokumentati
 ### Use Case Diagramm:
 
 Autor: Christof
+
 ![Diagramme/UseCaseDiagramm.png](Diagramme/UseCaseDiagramm.png)
 
 ## Aktivitätsdiagramm
 
-Autor: TODO
+Autor: Alexei
 
 ![Diagramme/Aktivitätsdiagramm_1.png](Diagramme/Aktivitätsdiagramm_1.png)
 
@@ -478,6 +482,7 @@ Autor: Tobias
 ## Komponentendiagramm
 
 Autor: Christof
+
 ![Diagramme/ComponentDiagram.png](Diagramme/ComponentDiagram.png)
 
 ## ERM & RM
