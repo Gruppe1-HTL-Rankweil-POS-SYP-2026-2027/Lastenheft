@@ -189,7 +189,8 @@ Autor: Tobias
 | NFA-07 | Der Akku des Roboters wird nur mit einem für den Turtlebot3 Burger bestimmten Ladegerät geladen werden. | NFA | Muss | POS-8 | Der Akku wird nicht mit 3rd Party Ladegeräten geladen werden, nur mit einem mitgelieferten Ladegerät für den Turtlebot3 Burger. |
 | NFA-08 | Der Akku des Roboters wird nur unter Beaufsichtigung einer Person geladen, damit im Notfall schnell reagiert werden kann. | NFA | Muss | POS-8 | Während des Ladens muss immer eine Person anwesend sein, die im Fall von Problemen (z.B. Aufblähen des Akkus) eingreifen kann. |
 | NFA-09 | Beschädigte oder aufgeblähte Akkus werden nicht für den Roboter verwendet. | NFA | Muss | Eigen | Vor Verwendung eines Akkus wird dieser auf visuelle Schäden überprüft, wenn dieser in irgendeiner Weise beschädigt ist, wird dieser nicht verwendet und gemeldet. |
-
+| NFA-10 | Es muss für jeden Teil des Systems eine für **Benutzer** ausgelegt Dokumentation in **readme.md** des Repos geben. | NFA | Muss | Eigen | In jedem Repo gibt es eine Dokumentation im readme.md, dessen Fokus auf Ausführung des Systems liegt. |
+| NFA-11 | Es soll für jeden Teil des Systems eine für **Developer** ausgelegt Dokumentation in dem **/docs** Ordner des Repos geben. | NFA | Soll | Eigen | In jedem Repo soll es eine Dokumentation im **/docs** Ordner geben, dessen Fokus auf der Entwicklung und der Funktionsweise des Systems liegt. |
 ## Use Cases und User Stories
 ### User Stories
 
@@ -197,11 +198,12 @@ Autor: Tobias
 
 | ID | User Story | Use Case ID |
 |---|---|---|
-| US-01 | Als **Bediener des Roboters** möchte ich, dass **Karten erstellt und an das Backend gesendet werden**, damit **diese später wieder angesehen werden können.** | UC-01 |
-| US-02 | Als **Bediener des Roboters** möchte ich **den Roboter steuern können**, um **eine Karte von einem größeren Bereich zu erstellen.** | UC-02 |
-| US-03 | Als **Kartenbetrachter** möchte ich **einen Viewer**, um **Karten im Browser anzusehen.** | UC-03 |
+| US-01 | Als **Bediener des Roboters** möchte ich, dass **Karten erstellt und an das Backend gesendet werden**, damit **diese später wieder angesehenb werden können.** | UC-01 |
+| US-02 | Als **Bediener des Roboters** möchte ich **den Roboter steuern können**, damit **ich eine Karte von einem größeren Bereich erstellen kann.** | UC-02 |
+| US-03 | Als **Kartenbetrachter** möchte ich **einen Viewer**, damit **ich Karten im Browser ansehen.** | UC-03 |
 | US-04 | Als **Bediener des Roboters** möchte ich **die Lidar-Werte und die zurückgelegte Strecke live im Terminal sehen**, damit **ich Informationen über die Fahrt und Hindernisse rund um den Roboter erhalte.** | UC-04 |
-| US-05 | Als **Benutzer des Gesamtsystems** möchte ich **für jeden Teil eine Dokumentation**, um **Informationen zu bekommen, wie man die Packages, das Backend und den Viewer benutzt.** | UC-05 |
+| US-05 | Als **Benutzer** möchte ich **für jeden Teil des Systems eine Dokumentation**, damit **ich Informationen bekomme, wie ich die Packages, das Backend und den Viewer benutze** | UC-05 |
+| US-06 | Als **Developer** möchte ich **für jeden Teil des Systems eine detailiertere Dokumentation**, damit **ich Informationen bekomme, wie die Packages, das Backend und der Viewer funktionieren und wie es entwickelt wurde (Probleme, ...)** | UC-06 |
 
 ### Use Cases:
 
@@ -217,7 +219,6 @@ Kurzbeschreibung: Der **Bediener** wählt eine Kartenquelle und fährt den Robot
     - Karte erstellen und an das Backend übertragen
 - Akteure
     - Bediener des Roboters
-    - **TODO: Sind Backend und map_uploader auch Akteuere?**
 - Ziel
     - Der Akteur **Bediener des Roboters** will eine Karte erstellen und an das Backend übertragen
 - Vorbedingungen
@@ -226,7 +227,8 @@ Kurzbeschreibung: Der **Bediener** wählt eine Kartenquelle und fährt den Robot
     - Der Node **map_uploader** wird gestartet
 - Hauptablauf
     1. Der **Bediener** wählt eine Kartenquelle (SLAM oder Baseline).
-    2. Der **Bediener** fährt durch den Raum, wobei die lokale Karte aktualisiert wird, bis ein Snapshot ausgelöst wird.
+    2. Optional: Der **Bediener** fährt durch den Raum, wobei die lokale Karte aktualisiert wird
+    3. Ein Snapshot () ausgelöst wird.
     3. Der Node **map_uploader** erstellt aus der aktuellen Karte vom Quell-Topic ein JSON (Raster, Metadaten, Quelle, Zeitstempel).
     4. Der Node **map_uploader** sendet POST /maps mit X-API-KEY an Backend.
         <ol type="a">
@@ -275,7 +277,6 @@ Kurzbeschreibung: Der **Bediener** fährt den Roboter per Tastatur die von **key
     - Roboter steuern
 - Akteure
     - Bediener des Roboters
-    - **TODO: sind keyboard_teleop und motor_controller auch akteuere?**
 - Ziel
     - Der Akteur **Bediener des Roboters** will mit dem Roboter herumfahren können
 - Vorbedingungen
@@ -365,41 +366,95 @@ Kurzbeschreibung: Der Kartenbetrachter öffnet den Viewer im Browser, der automa
 
 #### Use Case 4:
 
-Autor: TODO
+Autor: Tobias und Alexei
 
-Kurzbeschreibung: TODO
-
-TODO
+Kurzbeschreibung: Der Bediener des Roboters sieht live die Lidar-Werte und die zurückgelegte Strecke im Terminal
 
 - ID
+    - UC-04
 - Name
+    - Lidar-Werte und zurückgelegte Strecke live im Terminal sehen
 - Akteure
+    - Bediener des Roboters
 - Ziel
+    - Der Bediener des Roboters will die Lidar-Werte und zurückgelegte Strecke im Terminal sehen.
 - Vorbedingungen
+    - Verbindung mit dem Roboter
 - Auslöser
+    - Bediener des Roboters startet den Node lidar_monitor
 - Hauptablauf
+    1. Der **Bediener des Roboters** startet den Node lidar_monitor
+    2. Optional: Der **Bediener des Roboters** fährt diesen herum
+    3. Der Node **lidar_monitor** erhält auf dem Topic **/scan** die Lidar-Werte (Abstände in Metern)
+    4. Der Node **lidar_monitor** erhält auf dem Topic **/odom** die Odometrie-Werte und verarbeitet diese zu der zurückgelegten Strecke in Metern
+    3. Der Node **lidar_monitor** zeigt live im Terminal die Lidar-Werte und die zurückgelegte Strecke an
 - Alternativ- und Fehlerabläufe
+    - 2\. Der Node **lidar_monitor** erhält auf dem Topic **/scan** keine Lidar-Werte
+        1. Der Node **lidar_monitor** setzt die Lidar-Werte auf None
+        2. Der Node **lidar_monitor** zeigt im Terminal die Lidar-Werte (nur None) an
+    - 3\. Der Node **lidar_monitor** erhält auf dem Topic **/odom** keine Odometrie-Werte
+        1. Der Node **lidar_monitor** zeigt im Terminal die letzten verfügbaren Odometrie-Werte an
 - Nachbedingung
+    - Man kann sehen, wie weit der Roboter gefahren ist und wie weit entfernt er von anderen Objekten ist 
 - Zugehörige Requirements
+    - FA-24 - FA-27
 
 #### Use Case 5:
 
-Autor: TODO
+Autor: Tobias
 
-Kurzbeschreibung: TODO 
-
-TODO
+Kurzbeschreibung: Ein Benutzer hat für jeden Teil des Systems eine Dokumentation.
 
 - ID
+    - UC-05
 - Name
+    - Für jeden Teil eine Dokumentation mit Fokus auf der Ausführung des Systems
 - Akteure
+    - Benutzer
 - Ziel
+    - Der Benutzer hat ugZriff auf die Dokumentation für einen oder mehrere Teile des Systems.
 - Vorbedingungen
 - Auslöser
+    - Der **Benutzer** will eine Dokumentation haben.
 - Hauptablauf
+    1. Der **Benutzer** besucht auf GitHub die Organisation [Gruppe1-HTL-Rankweil-POS-SYP-2026-2027](https://github.com/Gruppe1-HTL-Rankweil-POS-SYP-2026-2027) aufrufen.
+    2. Der **Benutzer** wählt das Repo aus, dessen Dokumentation der Benutzer sehen will.
+    3. Der **Benutzer** öffnet die readme.md Datei für eine Dokumentation, dessen Fokus auf Ausführung des Systems liegt.
 - Alternativ- und Fehlerabläufe
 - Nachbedingung
+    - Der **Benutzer** hat eine Dokumentation mit Fokus auf Ausführung des Systems
 - Zugehörige Requirements
+    - NFA-10
+
+
+#### Use Case 6:
+
+Autor: Tobias
+
+Kurzbeschreibung: Ein Developer hat für jeden Teil des Systems eine Dokumentation.
+
+- ID
+    - UC-06
+- Name
+    - Für jeden Teil eine Dokumentation mit Fokus auf Entwicklung und Funktionsweise des Systems
+- Akteure
+    - Developer
+- Ziel
+    - Der Developer hat Zugriff auf die Dokumentation für einen oder mehrere Teile des Systems.
+- Vorbedingungen
+    - Internetverbindung
+    - Github ist erreichbar
+- Auslöser
+    - Der **Developer** will eine Dokumentation haben.
+- Hauptablauf
+    1. Der **Developer** besucht auf GitHub die Organisation [Gruppe1-HTL-Rankweil-POS-SYP-2026-2027](https://github.com/Gruppe1-HTL-Rankweil-POS-SYP-2026-2027) aufrufen.
+    2. Der **Developer** wählt das Repo aus, dessen Dokumentation der Benutzer sehen will.
+    3. Der **Developer** öffnet den **/docs** Ordner für eine Dokumentation, dessen Fokus auf der Entwicklung und der Funktionsweise des Systems liegt.
+- Alternativ- und Fehlerabläufe
+- Nachbedingung
+    - Der **Developer** hat eine Dokumentation mit Fokus auf Entwicklung und Funktionsweise des Systems.
+- Zugehörige Requirements
+    - NFA-11
 
 ### Use Case Diagramm:
 
