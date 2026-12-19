@@ -641,3 +641,4 @@ Co-Autoren: Alexei, Christof
 
 ### Zeitplan
 
+![Diagramme/Zeitplan.png](Diagramme/Zeitplan.png)
