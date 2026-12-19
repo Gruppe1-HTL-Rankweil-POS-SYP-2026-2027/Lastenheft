@@ -580,7 +580,7 @@ Co-Autoren: Alexei, Christof
 | AP-06 | Ungültige Messwerte werden ignoriert (FA-27) | Ungültige Messwerte (inf, NaN, Werte außerhalb  range_min/range_max) werden ignoriert und nicht im Terminal angezeigt. | 1 | 1 Woche | AP-05 | Vladislav |
 | AP-07 | Kamerabild im Kamerafenster anzeigen (FA-28) | Es wird einmal pro Sekunde ein Bild von der Kamera im Kamerafenster angezeigt | 5 | 1 Woche | - | Vladislav |
 | AP-08 | Kamerabild speichern (FA-30) | Mithilfe eines Knopfdrucks im Kamerafenster kann ein Bild gespeichert werden | 2 | 1 Woche | - | Vladislav |
-| AP-09 | Karte aus /scan und /odom erstellen (FA-31) | Karte wird auf /map_baseline veröffentlicht | 15 | 3 Wochen | AP-05 | Christof |
+| AP-09 | Karte aus /scan und /odom erstellen (FA-31) | Karte wird auf /map_baseline veröffentlicht | 15 | 3 Wochen | - | Christof |
 | AP-10 | Karte lokal als Bild speichern (FA-38) | Karte wird als PNG gespeichert | 1 | 1 Woche | AP-09 | Christof |
 | AP-11 | Der Roboter erstellt eine Karte mit seiner angezeigten Position (FA-42, FA-49) | Mit funktionierendem scan-matching wird eine Karte erstellt und die Position des Roboters wird in der Karte angezeigt | 10 | 2 Wochen | - | Christof |
 | AP-12 | Karte mit RViz2 anzeigen (FA-48) | Karte wird mit RViz2 angezeigt, währenddessen wird map geprüft zuletzt werden Map und LaserScan zu TF hinzugefügt | 3 | 1 Woche | AP-11 | Christof |
