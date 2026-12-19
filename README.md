@@ -582,13 +582,13 @@ Co-Autoren: Alexei, Christof
 | AP-08 | Kamerabild speichern (FA-30) | Mithilfe eines Knopfdrucks im Kamerafenster kann ein Bild gespeichert werden | 2 | 1 Woche | - | Vladislav |
 | AP-09 | Karte aus /scan und /odom erstellen (FA-31) | Karte wird auf /map_baseline veröffentlicht | 15 | 3 Wochen | - | Christof |
 | AP-10 | Karte lokal als Bild speichern (FA-38) | Karte wird als PNG gespeichert | 1 | 1 Woche | AP-09 | Christof |
-| AP-11 | Der Roboter erstellt eine Karte mit seiner angezeigten Position (FA-42, FA-49) | Mit funktionierendem scan-matching wird eine Karte erstellt und die Position des Roboters wird in der Karte angezeigt | 10 | 2 Wochen | - | Christof |
-| AP-12 | Karte mit RViz2 anzeigen (FA-48) | Karte wird mit RViz2 angezeigt, währenddessen wird map geprüft zuletzt werden Map und LaserScan zu TF hinzugefügt | 3 | 1 Woche | AP-11 | Christof |
+| AP-11 | Der Roboter erstellt eine Slam-Karte mit seiner angezeigten Position (FA-42, FA-49) | Mit funktionierendem scan-matching wird eine Karte erstellt und die Position des Roboters wird in der Karte angezeigt | 10 | 2 Wochen | - | Christof |
+| AP-12 | Slam-Karte mit RViz2 anzeigen (FA-48) | Karte wird mit RViz2 angezeigt, währenddessen wird map geprüft zuletzt werden Map und LaserScan zu TF hinzugefügt | 3 | 1 Woche | AP-11 | Christof |
 | AP-13 | REST-Endpunkt GET /maps/{id} (Fa-54) | Gibt Karte mit Status 200, und Fehler mit 404 | 3 | 1 Woche | - | Alexei |
 | AP-14 | API-Schlüssel für POST /maps und DELETE /maps/{id} (FA-63) | Ohne Schlüssel oder mit falschem Schlüssel kommt 401 | 2 | 1 Woche | - | Alexei |
 | AP-15 | Ausgewählte Karte im Viewer anzeigen (FA-71) | Unbekanntes Feld grau, frei weiß und belegt schwarz | 5 | 1 Woche | AP-13 | Alexei |
 | AP-16 | Fehlermeldung im Viewer wenn Backend nicht erreichbar ist (FA-74) | Viewer zeigt an "Backend nicht erreichbar" anstatt abzustürzen | 2 | 1 Woche | AP-15 | Alexei |
-| AP-27 | map_builder Kartenlogik umsetzen (FA-32, FA-37, FA-40) | Messpunkte werden richtig als frei, belegt oder unbekannt in die Karte eingetragen | 10 | 2 Wochen | AP-09 | Christof |
+| AP-27 | Karte mit map_uploader ans Backend senden (FA-41, FA-66, FA-69) | Karte erscheint nach dem Auslösen in GET /maps | 3 | 1 Woche | AP-09 & AP-14 | Vladislav |
 
 
 #### Arbeitspakete-SYP
@@ -636,8 +636,9 @@ Co-Autoren: Alexei, Christof
 | AP-24 | Lastenheft Arbeitspakete | 8 | M | V | M | M |
 | AP-25 | Lastenheft Ressourcenplan | 3 | V |  | M |  |
 | AP-26 | Lastenheft Zeitplan | 3 |  |  |  | V |
+| AP-27 | Karte mit map_uploader ans Backend senden | 3 |  | V |  |  |
 |---|---|---|---|---|---|---|
-| Summe (h) | | | 23,17 | 27 | 38.17 | 29.67 |
+| Summe (h) | | | 23,17 | 30 | 38.17 | 29.67 |
 
 ### Zeitplan
 
