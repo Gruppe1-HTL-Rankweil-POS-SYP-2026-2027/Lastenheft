@@ -588,6 +588,7 @@ Co-Autoren: Alexei, Christof
 | AP-14 | API-Schlüssel für POST /maps und DELETE /maps/{id} (FA-63) | Ohne Schlüssel oder mit falschem Schlüssel kommt 401 | 2 | 1 Woche | - | Alexei |
 | AP-15 | Ausgewählte Karte im Viewer anzeigen (FA-71) | Unbekanntes Feld grau, frei weiß und belegt schwarz | 5 | 1 Woche | AP-13 | Alexei |
 | AP-16 | Fehlermeldung im Viewer wenn Backend nicht erreichbar ist (FA-74) | Viewer zeigt an "Backend nicht erreichbar" anstatt abzustürzen | 2 | 1 Woche | AP-15 | Alexei |
+| AP-27 | map_builder Kartenlogik umsetzen (FA-32, FA-37, FA-40) | Messpunkte werden richtig als frei, belegt oder unbekannt in die Karte eingetragen | 10 | 2 Wochen | AP-09 | Christof |
 
 
 #### Arbeitspakete-SYP
