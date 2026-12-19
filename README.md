@@ -168,31 +168,18 @@ Autor: Vladislav
 
 Autor: Christof
 
-| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium | STATUS |
-|-|-|-|-|-|-|-|
-| FA-42 |  Die `slam_toolbox` ist in der `Simulation` und am `physischen Roboter` Installiert und Startet. | FA | Muss | POS-B2 | `slam_toolbox` startet in der `Simulation` und am `physischen Roboter`. | [] |
-| FA-43 |  Die Eingaben sind `/scan` und die `TF-Transformationen`. | FA | Muss | POS-B2 | Als Eingaben wird `/scan` und die `TF-Transformationen` verwendet. | [] |
-| FA-44 |  Es wird geprüft, ob die Frames `odom`, `base_link` und der `Lidar-Frame?` vorhanden sind. | FA | Muss | POS-B2 | Die Frames `odom`, `base_link` und der `Lidar-Frame` sind  vorhanden. | [] |
-| FA-45 |  In der Simulation muss `use_sim_time` aktiviert sein; am echten Roboter wird die reale ROS-Zeit verwendet. | FA | Muss | POS-B2 | In der Simulation ist `use_sim_time` aktiviert, am echten Roboter wird die reale ROS-Zeit verwendet. | [] |
-| FA-46 |  `slam_toolbox` veröffentlicht die Karte als `nav_msgs/OccupancyGrid` auf `/map` | FA | Muss | POS-B2 | `nav_msgs/OccupancyGrid` wird auf `/map` gepublished. | [] |
-| FA-47 |  Die korrigierte Transformation `map` -> `odom` wird von `slam_toolbox` bereitgestellt. | FA | Muss | POS-B2 | Die korrigierte Transformation `map` -> `odom` wird von `slam_toolbox` bereitgestellt. | [] |
-| FA-48 |  Zeigt die Karte mit `RViz2` an. Prüft dabei Fixed Frame map und fügt Map, LaserScan und TF hinzu. | FA | Muss | POS-B2 | Map, LaserScan und TF wurde hinzugefügt, außerdem die Prüfung des Fixed Frame map mithilfe eines screenshots und ggf zusätzlicher erklärung belegt. | [] |
-| FA-49 |  Fahrt eine Route, die an einem Ort vorbeiführt und später in dessen Nähe zurückkehrt. Dokumentiert, ob eine Loop Closure sichtbar wird und wie sie die Karte verändert. | FA | Muss | POS-B2 | Ein Video oder mehrer Bilder mit zusätzlichem Ton oder Text in dem erklärt wird, ob eine Loop Closure sichtbar wird und wie sie die Karte verändert.  | [] |
-| FA-50 |  Vergleicht die SLAM-Karte aus B2 mit der Odometrie-Baseline aus B1: Wandversatz, geschlossene Ecken, Drift und Kartenqualität. | FA | Muss | POS-B2 | Mit Bildern muss der unterschied zwischen der SLAM-Karte aus B2 und der Odometrie-Baseline aus B1, gezeigt und erläutert werden, besonders Wandversatz, geschlossene Ecken, Drift und Kartenqualität muss dabei herausgehoben werden.  | [] |
-| FA-51 |  Die finale Karte wird über den Map-Saver gespeichert. Geprüft wird, dass Kartenbild und YAML-Metadaten erzeugt werden. | FA | Muss | POS-B2 | Prüfergebnisse müssen in Forme mehreren Screenshots dargestellt und bewiesen werden.  | [] |
-
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |-|-|-|-|-|-|
 | FA-42 | Der Node **slam_toolbox** muss in der Simulation und am physischen Roboter ausführbar sein. | FA | Muss | POS-B2 | Der Node **slam_toolbox** muss starten und eine Karte erstellen können, egal ob der Roboter nur simuliert oder physisch ist. |
-| FA-43 | Der Node **slam_toolbox** muss die Karte aus den Lidar-Werten (/scan) und den TF-Transformationen berechnen. | FA | Muss | POS-B2 | Der Node **slam_toolbox** muss die Daten /scan und TF erhalten und damit rechnen können. TODO: Was genau ist TF |
-| FA-44 | Es wird geprüft, ob die Frames **odom**, **base_link** und der **Lidar-Frame** vorhanden sind. | FA | Muss | POS-B2 | asdf |
-| FA-45 | asdf | FA | Muss | POS-B2 | asdf |
-| FA-46 | asdf | FA | Muss | POS-B2 | asdf |
-| FA-47 | asdf | FA | Muss | POS-B2 | asdf |
-| FA-48 | asdf | FA | Muss | POS-B2 | asdf |
-| FA-49 | asdf | FA | Muss | POS-B2 | asdf |
-| FA-50 | asdf | FA | Muss | POS-B2 | asdf |
-| FA-51 | asdf | FA | Muss | POS-B2 | asdf |
+| FA-43 | Der Node **slam_toolbox** muss die Karte aus den Lidar-Werten `/scan` und den TF-Transformationen berechnen. | FA | Muss | POS-B2 | Der Node **slam_toolbox** muss die Daten `/scan` und `TF` erhalten und damit rechnen können. |
+| FA-44 | Es wird geprüft, ob die Frames **odom**, **base_link** und der **Lidar-Frame** vorhanden sind. | FA | Muss | POS-B2 | Die Frames `odom`, `base_link` und der `Lidar-Frame` sind in `ros2 run tf2_tools view_frames` sichtbar. |
+| FA-45 | In der Simulation muss `use_sim_time` aktiviert sein und am echten Roboter wird muss die reale ROS-Zeit verwendet werden. | FA | Muss | POS-B2 | Die Karte besitzt den Zeitstempel von ROS in echt oder die Simulationszeit in der Simulation. |
+| FA-46 | Der Node `slam_toolbox` veröffentlicht die Karte als Topic `/map`. | FA | Muss | POS-B2 | Auf dem Topic `/map` wird die Karte mit allen benötigten Informationen regelmäßig veröffentlicht. |
+| FA-47 | Der Node `slam_toolbox` berechnet die Odometrie ohne Verschiebung und stellt diese bereit. | FA | Muss | POS-B2 | Man kann auf der Topic `/odom_no_drift` die Absolute Position und Rotation des Roboters ohne abweichung lesen. |
+| FA-48 | Die Karte muss mit `RViz2` angezeigt werden. | FA | Muss | POS-B2 | Bei Fixed Frame Map muss Map, LaserScan und TF existieren, außerdem ist die mit Rviz2 angezeigte Karte sichtbar. |
+| FA-49 | Eine Route Fahren, bei der muss eine Loop Closure erkannt werden und diese Dokumentieren. | FA | Muss | POS-B2 | Ein Video oder mehrer Bilder mit zusätzlichem Ton oder Text in dem erklärt wird, warum eine Loop Closure sichtbar wird und wie sie die Karte verändert. |
+| FA-50 | Vergleich der SLAM und reinen Odometrie Karte mit Dokumentation. | FA | Muss | POS-B2 | Eine Odometrie und SLAM Karte der gleichen Strecke wurde analysiert und Dokumentiert, dabei wurde Wandversatz, geschlossene Ecken, Drift und Kartenqualität besonders gut verglichen. |
+| FA-51 | Es muss einen `map-saver` geben der Die Karte und zusätzliche Metadaten in einem yaml file Spechert. | FA | Muss | POS-B2 | Der `map-saver` muss mit `ros2 run nav2_map_server map_saver_cli -f <dateipfad>` ausführbar sein und ein Kartenbild mit zusätzlicher `.yaml` datei generieren die, die Metadaten enthält. |
 
 
 ### C: Backend mit FastAPI
@@ -582,13 +569,13 @@ Co-Autoren: Alexei, Christof
 | AP-08 | Kamerabild speichern (FA-30) | Mithilfe eines Knopfdrucks im Kamerafenster kann ein Bild gespeichert werden | 2 | 1 Woche | - | Vladislav |
 | AP-09 | Karte aus /scan und /odom erstellen (FA-31) | Karte wird auf /map_baseline veröffentlicht | 15 | 3 Wochen | - | Christof |
 | AP-10 | Karte lokal als Bild speichern (FA-38) | Karte wird als PNG gespeichert | 1 | 1 Woche | AP-09 | Christof |
-| AP-11 | Der Roboter erstellt eine Slam-Karte mit seiner angezeigten Position (FA-42, FA-49) | Mit funktionierendem scan-matching wird eine Karte erstellt und die Position des Roboters wird in der Karte angezeigt | 10 | 2 Wochen | - | Christof |
-| AP-12 | Slam-Karte mit RViz2 anzeigen (FA-48) | Karte wird mit RViz2 angezeigt, währenddessen wird map geprüft zuletzt werden Map und LaserScan zu TF hinzugefügt | 3 | 1 Woche | AP-11 | Christof |
+| AP-11 | Der Roboter erstellt eine Karte mit seiner angezeigten Position (FA-42, FA-49) | Mit funktionierendem scan-matching wird eine Karte erstellt und die Position des Roboters wird in der Karte angezeigt | 10 | 2 Wochen | - | Christof |
+| AP-12 | Karte mit RViz2 anzeigen (FA-48) | Karte wird mit RViz2 angezeigt, währenddessen wird map geprüft zuletzt werden Map und LaserScan zu TF hinzugefügt | 3 | 1 Woche | AP-11 | Christof |
 | AP-13 | REST-Endpunkt GET /maps/{id} (Fa-54) | Gibt Karte mit Status 200, und Fehler mit 404 | 3 | 1 Woche | - | Alexei |
 | AP-14 | API-Schlüssel für POST /maps und DELETE /maps/{id} (FA-63) | Ohne Schlüssel oder mit falschem Schlüssel kommt 401 | 2 | 1 Woche | - | Alexei |
 | AP-15 | Ausgewählte Karte im Viewer anzeigen (FA-71) | Unbekanntes Feld grau, frei weiß und belegt schwarz | 5 | 1 Woche | AP-13 | Alexei |
 | AP-16 | Fehlermeldung im Viewer wenn Backend nicht erreichbar ist (FA-74) | Viewer zeigt an "Backend nicht erreichbar" anstatt abzustürzen | 2 | 1 Woche | AP-15 | Alexei |
-| AP-27 | Karte mit map_uploader ans Backend senden (FA-41, FA-66, FA-69) | Karte erscheint nach dem Auslösen in GET /maps | 3 | 1 Woche | AP-09 & AP-14 | Vladislav |
+| AP-27 | map_builder Kartenlogik umsetzen (FA-32, FA-37, FA-40) | Messpunkte werden richtig als frei, belegt oder unbekannt in die Karte eingetragen | 10 | 2 Wochen | AP-09 | Christof |
 
 
 #### Arbeitspakete-SYP
@@ -636,9 +623,8 @@ Co-Autoren: Alexei, Christof
 | AP-24 | Lastenheft Arbeitspakete | 8 | M | V | M | M |
 | AP-25 | Lastenheft Ressourcenplan | 3 | V |  | M |  |
 | AP-26 | Lastenheft Zeitplan | 3 |  |  |  | V |
-| AP-27 | Karte mit map_uploader ans Backend senden | 3 |  | V |  |  |
 |---|---|---|---|---|---|---|
-| Summe (h) | | | 23,17 | 30 | 38.17 | 29.67 |
+| Summe (h) | | | 23,17 | 27 | 38.17 | 29.67 |
 
 ### Zeitplan
 
