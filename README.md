@@ -323,7 +323,7 @@ Kurzbeschreibung: Der **Bediener** wählt eine Kartenquelle und fährt den Robot
 - Alternativ- und Fehlerabläufe
     - 5\. Backend nicht erreichbar:
         - 1\. map_uploader loggt den Fehler.
-        - 2\. map_uploader wartet das Retry-Intervall ab und macht dann wieder **Schritt 4**
+        - 2\. map_uploader wartet das Retry-Intervall ab und macht dann wieder **Schritt 5**
     - 5.a. API-Schlüssel ist ungültig:
         - 1\. Das Backend gibt **401 Unauthorized** zurück
         - 2\. map_uploader loggt den Fehler: **API-Schlüssel ungültig**
@@ -336,16 +336,17 @@ Kurzbeschreibung: Der **Bediener** wählt eine Kartenquelle und fährt den Robot
     - Schritt 1 BASELINE: FA-31 - FA-41
     - Schritt 1 SLAM: FA-42 - FA-51
     - Schritt 2 Fahren: FA-01 - FA-14
-    - Schritt 3: FA-41, FA-51
-    - Schritt 4: FA-66
+    - Schritt 3: FA-41
+    - Schritt 4: FA-57
+    - Schritt 5: FA-66
         - a: FA-63
         - b: FA-57, FA-59, FA-60
         - c: FA-62
         - d: FA-52
-    - Schritt 5: FA-69
-    - Fehler 4: FA-68
-    - Fehler 4.a: FA-63
-    - Fehler 4.b: FA-57, FA-59, FA-60
+    - Schritt 6: FA-69
+    - Fehler 5: FA-68
+    - Fehler 5.a: FA-63
+    - Fehler 5.b: FA-57, FA-59, FA-60
 
 #### Use Case 2:
 
@@ -673,6 +674,8 @@ Co-Autor: Tobias
 ### Zeitplan
 
 Autor: Christof
+
+Alle Milestones ab dem 19.12.2026 sind Schätzungen.
 
 ![Diagramme/Zeitplan.png](Diagramme/Zeitplan.png)
 
