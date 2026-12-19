@@ -18,7 +18,6 @@ Datum: 19.12.2026
 
 <!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
-- [Inhaltsverzeichnis](#inhaltsverzeichnis)
 - [Requirements](#requirements)
    * [A1: Steuerung](#a1-steuerung)
    * [A2: MOTOR](#a2-motor)
@@ -52,16 +51,15 @@ Datum: 19.12.2026
       + [Arbeitspakete-SYP](#arbeitspakete-syp)
    * [Ressourcenplan](#ressourcenplan)
    * [Zeitplan](#zeitplan)
+      + [Kapazitätscheck](#kapazitätscheck)
 
 <!-- TOC end -->
 
 ## Requirements
 
-TODO: Prio durchgehen
-
 ### A1: Steuerung
 
-Notiz an Herr Schuricht: FA-75, FA-76 und FA-77 hab ich (Tobias) zuerst vergessen, vor Abgabe aber noch hinzugefügt, sorry das die Numerierung nicht mehr der Reinfolge nach ist, aber wegen Referenzen zu aufwändig um zu fixen (Diagramme abändern, ...)
+Notiz an Herr Schuricht: FA-75, FA-76 und FA-77 hab ich (Tobias) zuerst vergessen, vor der Abgabe aber noch hinzugefügt, sorry das die Numerierung nicht mehr der Reinfolge nach ist, aber wegen Referenzen zu aufwändig um zu fixen (Diagramme abändern, ...)
 
 Autor: Tobias
 
@@ -84,18 +82,33 @@ Begrifferklärung:
 | FA-01 | In einem Terminal, in dem der Node **keyboard_teleop** ausgeführt wird, müssen alle Tasteninputs, ohne dass nach jedem Input Enter gedrückt werden muss, gelesen werden können. | FA | Muss | POS-A1 | Die Tasteneingaben werden eingelesen, ohne dass man danach Enter drücken muss.|
 | FA-02 | Der Node **keyboard_teleop** muss durch Drücken der Taste q beendet werden. | FA | Muss | POS-A1 | Wenn im Terminal in dem **keyboard_teleop** läuft q gedrückt wird, wird **keyboard_teleop** beendet. |
 | FA-03 | Wenn **keyboard_teleop** beendet wird, muss das Terminal wieder normal benutzbar sein. | FA | Muss | POS-A1 | Wenn **keyboard_teleop** beendet wird, kann das Terminal wieder normal benutzt werden.|
+<div style="page-break-before:always">&nbsp;</div>
+<p></p>
+
+| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
+|---|---|---|---|---|---|
 | FA-04 | Alle Bewegungen (auch Drehungen) des Roboters müssen durch Drücken der Leertaste auf dem verbundenen Computer gestoppt werden können. | FA | Muss | POS-A1 | Wenn die Leertaste gedrückt wird, werden die Bewegungen des Roboters gestoppt und er bleibt stehen. |
 | FA-05 | Die Drehung des Roboters muss durch Drücken der Taste **E** auf dem verbundenen Computer gestoppt werden können. | FA | Muss | POS-A1 | Wenn die Taste **E** gedrückt wird, wird nur die Drehung des Roboters gestoppt. |
 | FA-75 | Alle Bewegungen (auch Drehungen) des Roboters müssen beim Beenden des **keyboard_teleop** Nodes gestoppt werden können. | FA | Muss | POS-A1 | Wenn der Node **keyboard_teleop** beendet wird oder abstürzt, werden die Bewegungen des Roboters gestoppt und er bleibt stehen. |
 | FA-06 | Die Sollgeschwindigkeit des Roboters muss im **keyboard_teleop** Terminal zur Laufzeit mithilfe der Tasten W und S in 10% (% von der maximalen Geschwindigkeit die der Roboter fahren kann (0.22m/s)) Schritten geändert werden können. | FA | Muss | POS-A1 | Wenn man W drückt, wird die Sollgeschwindigkeit um 10% der maximalen Geschwindigkeit die der Roboter fahren kann erhöht. Wenn man S drückt, wird die Sollgeschwindigkeit um 10% der maximalen Geschwindigkeit verkleinert. Die Sollgeschwindigkeit ist im Intervall [0m/s;0.22m/s] |
 | FA-07 | Die Sollwinkelgeschwindigkeit des Roboters muss im **keyboard_teleop** Terminal zur Laufzeit mithilfe der Tasten D und A in 10% (% von der maximalen Winkelgeschwindigkeit die der Roboter fahren kann (2.84rad/s)) Schritten geändert werden können. | FA | Muss | POS-A1 | Wenn man D drückt, wird die Sollwinkelgeschwindigkeit um 10% der maximalen Winkelgeschwindigkeit die der Roboter fahren kann erhöht. Wenn man A drückt, wird die Sollwinkelgeschwindigkeit um 10% der maximalen Winkelgeschwindigkeit verkleinert. Die Sollwinkelgeschwindigkeit ist im Intervall [0rad/s;2.84rad/s] |
-| FA-76 | Die Sollgeschwindigkeit des Roboters beim Start des Nodes **keyboard_teleop** muss per Parameter eingestellt werden können. | FA | Muss | POS-A1 | Man kann die Sollgeschwindigkeit des Roboters beim Start mithilfe von einem Parameter verändern, dessen Wert direkt schon direkt in der Ausgabe von FA-08 angezeigt wird. |  
+| FA-76 | Die Sollgeschwindigkeit des Roboters beim Start des Nodes **keyboard_teleop** muss per Parameter eingestellt werden können. | FA | Muss | POS-A1 | Man kann die Sollgeschwindigkeit des Roboters beim Start mithilfe von einem Parameter verändern, dessen Wert direkt schon direkt in der Ausgabe von FA-08 angezeigt wird. |
+<div style="page-break-before:always">&nbsp;</div>
+<p></p>
+
+| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
+|---|---|---|---|---|---|
 | FA-77 | Die Sollwinkelgeschwindigkeit des Roboters beim Start des Nodes **keyboard_teleop** muss per Parameter eingestellt werden können. | FA | Muss | POS-A1 | Man kann die Sollwinkelgeschwindigkeit des Roboters beim Start mithilfe von einem Parameter verändern, dessen Wert direkt schon direkt in der Ausgabe von FA-09 angezeigt wird. |  
 | FA-08 | **keyboard_teleop** muss live in der Ausgabe anzeigen, was die aktuelle **Soll**- und **Fahr**geschwindigkeit ist. | FA  | Muss | POS-A1 | Wenn man **keyboard_teleop** ausführt, kann man live sehen, was die aktuelle Soll und Fahrgeschwindigkeit ist. |
 | FA-09 | **keyboard_teleop** muss live in der Ausgabe anzeigen, was die aktuelle **Sollwinkelgeschwindigkeit** und **Winkelgeschwindigkeit** ist. | FA | Muss | POS-A1 | Wenn man **keyboard_teleop** ausführt, kann man live sehen, was die aktuelle Sollwinkelgeschwindigkeit und Winkelgeschwindigkeit ist |
 | FA-10 | Wenn im **keyboard_teleop** Terminal des verbundenen Computers die Pfeiltaste nach oben oder die Pfeiltaste nach unten gedrückt wird, muss die Fahrgeschwindigkeit (linear velocity x) auf (bei Pfeiltaste nach unten negative) **Sollgeschwindigkeit** gesetzt werden. | FA | Muss | POS-A1 | Wenn man Pfeiltaste nach oben drückt, fährt der Roboter mit der Sollgeschwindigkeit nach vorne. Wenn man Pfeiltaste nach unten drückt, fährt der Roboter mit der Sollgeschwindigkeit nach hinten. Der Roboter bleibt erst stehen, wenn q (**keyboard_teleop** beenden) oder Leertaste (Alle movements beenden) gedrückt wird. |
 | FA-11 | Wenn im **keyboard_teleop** Terminal des verbundenen Computers die Pfeiltaste nach links oder nach rechts gedrückt wird, muss die Winkelgeschwindigkeit auf (bei Pfeiltaste nach rechts negative) Sollwinkelgeschwindigkeit gesetzt werden. | FA | Muss | POS-A1 | Wenn man die Pfeiltaste nach links drückt, dreht sich der Roboter mit der Sollwinkelgeschwindigkeit nach links. Wenn man die Pfeiltaste nach rechts drückt dreht der Roboter sich mit der Sollwinkelgeschwindigkeit nach rechts. Der Roboter hört erst auf sich zu drehen, wenn Leertaste, E oder q gedrückt wird. |
 | FA-12 | Wenn mehrere Bewegungstasten nacheinander gedrückt werden, die die gleiche Achse kontrollieren, soll nur die zuletzt gedrückte zählen. | FA | Soll | POS-A1 | Wenn man zuerst Pfeiltaste nach rechts und danach Pfeiltaste nach links drückt, dann dreht sich der Roboter nach links. Das gleiche mit Pfeiltaste nach oben/unten. |
+<div style="page-break-before:always">&nbsp;</div>
+<p></p>
+
+| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
+|---|---|---|---|---|---|
 | FA-13 | Wenn die Fahrgeschwindigkeit negativ (Roboter fährt rückwärts) ist, soll die Winkelgeschwindigkeit mit -1 multipliziert werden. | FA | Soll | POS-A1 | Wenn man die Pfeiltaste nach links und die Pfeiltaste nach unten nacheinander drückt, dann bewegt sich der Roboter nach hinten und nach links, das Gleiche bei Pfeiltaste nach rechts und Pfeiltaste nach unten, nur nach hinten rechts. Bei Pfeiltaste nach Oben und Pfeiltaste nach links oder nach rechts soll der Roboter sich Vorwärts und in die Richtung der Pfeiltaste bewegen. |
 | FA-14 | Das Movement muss in **geometry_msgs/Twist** Nachrichten (lineare und angulare Velocity) mit ca. **10 Hz** auf den Topic **/cmd_vel_key** veröffentlicht werden. | FA | Muss | POS-A1 | Auf dem Topic /cmd_vel_key wird in ca. 10 Hz Abständen die lineare und angulare Velocity in **geometry_msgs/Twist** Nachrichten gepulished. |
 
@@ -109,7 +122,12 @@ Editor (Verbesserung der Rechtschreibung, ...): Tobias
 |---|---|---|---|---|---|
 | FA-15 | Der Node **motor_controller** muss den Topic **/cmd_vel_key** abonnieren. | FA | Muss | POS-A2 | Der Node **motor_controller** erhält die Daten die auf dem Topic **/cmd_vel_key** gesendet werden und kann sie auslesen. |
 | FA-16 | Der Node **motor_controller** muss den Topic **/scan** abonnieren. | FA | Muss | POS-A2 | Der Node **motor_controller** erhält die Daten die auf dem Topic **/scan** gesendet werden und kann sie auslesen. |
-| FA-17 | Man muss per Parameter entscheiden können, ob **geometry_msgs/TwistStamped** oder **geometry_msgs/Twist** Nachrichten veröffentlicht werden. | FA | Muss | POS-A2 | Per Parameter kann man entscheiden, ob der Node **motor_controller** **geometry_msgs/TwistStamped** oder **geometry_msgs/Twist** Nachrichten auf dem Topic **/cmd_vel** veröffentlicht. | 
+| FA-17 | Man muss per Parameter entscheiden können, ob **geometry_msgs/TwistStamped** oder **geometry_msgs/Twist** Nachrichten veröffentlicht werden. | FA | Muss | POS-A2 | Per Parameter kann man entscheiden, ob der Node **motor_controller** **geometry_msgs/TwistStamped** oder **geometry_msgs/Twist** Nachrichten auf dem Topic **/cmd_vel** veröffentlicht. |
+<div style="page-break-before:always">&nbsp;</div>
+<p></p>
+
+| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
+|---|---|---|---|---|---|
 | FA-18 | Der Node **motor_controller** muss mit ca. 10 Hz **geometry_msgs/TwistStamped** oder **geometry_msgs/Twist** Nachrichten mit den überprüften Geschwindigkeiten auf dem Topic **/cmd_vel** veröffentlichen. | FA | Muss | POS-A2 | Der Node **motor_controller** veröffentlicht mit ca. 10 Hz **geometry_msgs/TwistStamped** oder **geometry_msgs/Twist** Nachrichten mit den überprüften Geschwindigkeiten auf dem Topic **/cmd_vel** |
 | FA-19 | Man muss die maximale Lineare- und Angularegeschwindigkeit per Parameter einstellen können. | FA | Muss | POS-A2 | Es gibt je ein Parameter zur Anpassung der maximalen Linearen- und Angularengeschwindigkeit |
 | FA-20 | Wenn länger, als eine per Parameter festlegbare Zeit, keine Nachricht auf **/cmd_vel_key** empfangen wird, muss der Roboter gestoppt werden (Watchdog). | FA | Muss | POS-A2 | Der Roboter stoppt bei keinem Erhalten von Nachrichten auf **/cmd_vel_key** (z.B. Beendung von Node **keyboard_teleop**) innerhalb der gewünschten Zeit |
@@ -122,10 +140,10 @@ Autor: Vladislav
 
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |---|---|---|---|---|---|
-| FA-24 | Im Terminal in dem der Node **lidar_monitor** ausgeführt wird, müssen 8 Werte angezeigt werden. Anzahl gültiger Messpunkte, nächstes Objekt mit Entfernung & Winkel, kleinster Abstand je Sektor (vorne, hinten, links, rechts) und die gefahrene Strecke, die aus /odom gelesen wird. | FA | Muss | POS-A3 | Im Terminal werden die Werte Anzahl gültiger Messpunkte, nächstes Objekt mit Entfernung & Winkel, kleinster Abstand je Sektor (vorne, hinten, links, rechts) übereinstimmen angezeigt. |
-| FA-25 | Die Werte aus FA-24 müssen im Terminal aktualisiert werden und nicht jedesmal neu ausgegeben werden. | FA | Muss | POS-A3 | Die Werte müssen ein mal im Terminal angezeigt werden und aktualisiert werden. |
-| FA-26 | Die Werte aus FA-24 sollen mindestens 5 mal pro Sekunde im Terminal aktualisiert werden. | FA  | Soll | POS-A3 | Die Werte werden mindestens 5 mal pro Sekunde aktualisiert. |
-| FA-27 | Ungültige Werte (inf, NaN, Werte außerhalb  range_min/range_max) müssen ignoriert werden. | FA | Muss | POS-A3 | Wenn ein ungültiger Wert (inf, NaN, Werte außerhalb  range_min/range_max) erkannt wird, wird dieser ignoriert und nicht für weitere Berechnungen verwendet. |
+| FA-23 | Im Terminal in dem der Node **lidar_monitor** ausgeführt wird, müssen 8 Werte angezeigt werden. Anzahl gültiger Messpunkte, nächstes Objekt mit Entfernung & Winkel, kleinster Abstand je Sektor (vorne, hinten, links, rechts) und die gefahrene Strecke, die aus /odom gelesen wird. | FA | Muss | POS-A3 | Im Terminal werden die Werte Anzahl gültiger Messpunkte, nächstes Objekt mit Entfernung & Winkel, kleinster Abstand je Sektor (vorne, hinten, links, rechts) übereinstimmen angezeigt. |
+| FA-24 | Die Werte aus FA-23 müssen im Terminal aktualisiert werden und nicht jedesmal neu ausgegeben werden. | FA | Muss | POS-A3 | Die Werte müssen ein mal im Terminal angezeigt werden und aktualisiert werden. |
+| FA-25 | Die Werte aus FA-23 sollen mindestens 5 mal pro Sekunde im Terminal aktualisiert werden. | FA  | Soll | POS-A3 | Die Werte werden mindestens 5 mal pro Sekunde aktualisiert. |
+| FA-26 | Ungültige Werte (inf, NaN, Werte außerhalb  range_min/range_max) müssen ignoriert werden. | FA | Muss | POS-A3 | Wenn ein ungültiger Wert (inf, NaN, Werte außerhalb  range_min/range_max) erkannt wird, wird dieser ignoriert und nicht für weitere Berechnungen verwendet. |
 
 ### A4: Kamera
 
@@ -133,16 +151,17 @@ Autor: Vladislav
 
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |---|---|---|---|---|---|
-| FA-28 | Wenn eine Bildquelle vorhanen ist, muss einmal pro Sekunde ein Bild gemacht werden und in einem Kamerafenster angezeigt werden. | FA | Muss | POS-A4 | Wenn eine Kamera am Turtlebot3 angeschlossen ist wirdin einem Kamerafenster jede Sekunde ein neues Bild von der Kamera, angezeigt werden. |
-| FA-29 | Der Topic und Bildtyp müssen Parameter sein, welche in config.yaml eingestellt werden können. | FA | Muss | POS-A4 | Nach dem ändern und speichern von den Parametern, sollten sie geupdated werden. |
-| FA-30 | Mit einem Knopf im Kamerafenster, muss das aktuelle Bild in einem ausgewählten Pfad gespeichert werden können. | FA | Muss | POS-A4 | Nach dem drücken des Knopfes, erscheint das Bild im ausgewählten Pfad. |
+| FA-27 | Wenn eine Bildquelle vorhanen ist, muss einmal pro Sekunde ein Bild gemacht werden und in einem Kamerafenster angezeigt werden. | FA | Muss | POS-A4 | Wenn eine Kamera am Turtlebot3 angeschlossen ist wirdin einem Kamerafenster jede Sekunde ein neues Bild von der Kamera, angezeigt werden. |
+| FA-28 | Der Topic und Bildtyp müssen Parameter sein, welche in config.yaml eingestellt werden können. | FA | Muss | POS-A4 | Nach dem ändern und speichern von den Parametern, sollten sie geupdated werden. |
+| FA-29 | Mit einem Knopf im Kamerafenster, muss das aktuelle Bild in einem ausgewählten Pfad gespeichert werden können. | FA | Muss | POS-A4 | Nach dem drücken des Knopfes, erscheint das Bild im ausgewählten Pfad. |
 
 ### Alle Nodes
 
+Autor: Tobias
+
 | ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
 |---|---|---|---|---|---|
-| FA-78 | Alle Parameter die die Nodes **keyboard_teleop**, **motor_controller**, **lidar_monitor** und **camera_viewer** haben, müssen in einer **YAML-Datei** gespeichert und per **Launch-Datei** geladen werden. | FA | Muss | POS-Gemeinsame-Anforderung-an-alle-Nodes | Man kann die Werte der Parameter in einer **YAML-Datei** festlegen und muss sie nicht im Start-Command angeben. |
-
+| FA-30 | Alle Parameter die die Nodes **keyboard_teleop**, **motor_controller**, **lidar_monitor** und **camera_viewer** haben, müssen in einer **YAML-Datei** gespeichert und per **Launch-Datei** geladen werden. | FA | Muss | POS-Gemeinsame-Anforderung-an-alle-Nodes | Man kann die Werte der Parameter in einer **YAML-Datei** festlegen und muss sie nicht im Start-Command angeben. |
 
 ### B1: Einfache Odometrie-Kartierung
 
@@ -162,8 +181,6 @@ Autor: Vladislav
 | FA-40 | Der Node für die Kartierung muss folgende einstellbaren Parameter besitzen: Zellgröße, Kartengröße, Kartenursprung, maximale Reichweite und Sendeintervall. | FA | Muss | POS-B1 | Man kann bei dem Node für die Kartierung für die Parameter Werte angeben, die in der Karte dann auch benutzt werden. |
 | FA-41 | Die aktuelle Karte muss nach dem Auslösen eines Snapshots (periodische Auslösung) durch den `map_uploader`, ans Backend gesendet werden. | FA | Muss | POS-B1 | Das Backend erhält periodisch oder auf Nachfrage die aktuellste Version der Karte, die der Roboter aktuell hat. |
 
-**TODO:** Hinweise zur Umsetzung aufschreiben.
-
 ### B2: SLAM mit slam_toolbox
 
 Autor: Christof
@@ -172,14 +189,19 @@ Autor: Christof
 |-|-|-|-|-|-|
 | FA-42 | Der Node **slam_toolbox** muss in der Simulation und am physischen Roboter ausführbar sein. | FA | Muss | POS-B2 | Der Node **slam_toolbox** muss starten und eine Karte erstellen können, egal ob der Roboter nur simuliert oder physisch ist. |
 | FA-43 | Der Node **slam_toolbox** muss die Karte aus den Lidar-Werten `/scan` und den TF-Transformationen berechnen. | FA | Muss | POS-B2 | Der Node **slam_toolbox** muss die Daten `/scan` und `TF` erhalten und damit rechnen können. |
-| FA-44 | Es wird geprüft, ob die Frames **odom**, **base_link** und der **Lidar-Frame** vorhanden sind. | FA | Muss | POS-B2 | Die Frames `odom`, `base_link` und der `Lidar-Frame` sind in `ros2 run tf2_tools view_frames` sichtbar. |
-| FA-45 | In der Simulation muss `use_sim_time` aktiviert sein und am echten Roboter wird muss die reale ROS-Zeit verwendet werden. | FA | Muss | POS-B2 | Die Karte besitzt den Zeitstempel von ROS in echt oder die Simulationszeit in der Simulation. |
-| FA-46 | Der Node `slam_toolbox` veröffentlicht die Karte als Topic `/map`. | FA | Muss | POS-B2 | Auf dem Topic `/map` wird die Karte mit allen benötigten Informationen regelmäßig veröffentlicht. |
-| FA-47 | Der Node `slam_toolbox` berechnet die Odometrie ohne Verschiebung und stellt diese bereit. | FA | Muss | POS-B2 | Man kann auf der Topic `/odom_no_drift` die Absolute Position und Rotation des Roboters ohne abweichung lesen. |
+| FA-44 | Es muss geprüft werden, ob die Frames **odom**, **base_link** und der **Lidar-Frame** vorhanden sind. | FA | Muss | POS-B2 | Die Frames `odom`, `base_link` und der `Lidar-Frame` sind in `ros2 run tf2_tools view_frames` sichtbar. |
+| FA-45 | In der Simulation muss `use_sim_time` aktiviert sein und am echten Roboter muss die reale ROS-Zeit verwendet werden. | FA | Muss | POS-B2 | Die Karte besitzt den Zeitstempel von ROS in echt oder die Simulationszeit in der Simulation. |
+| FA-46 | Der Node `slam_toolbox` muss die Karte auf dem Topic `/map` veröffentlichen. | FA | Muss | POS-B2 | Auf dem Topic `/map` wird die Karte mit allen benötigten Informationen regelmäßig veröffentlicht. |
+| FA-47 | Der Node `slam_toolbox` muss die Odometrie ohne Verschiebung berechnen und diese bereit stellen. | FA | Muss | POS-B2 | Man kann auf der Topic `/odom_no_drift` die Absolute Position und Rotation des Roboters ohne abweichung lesen. |
 | FA-48 | Die Karte muss mit `RViz2` angezeigt werden. | FA | Muss | POS-B2 | Bei Fixed Frame Map muss Map, LaserScan und TF existieren, außerdem ist die mit Rviz2 angezeigte Karte sichtbar. |
-| FA-49 | Eine Route Fahren, bei der muss eine Loop Closure erkannt werden und diese Dokumentieren. | FA | Muss | POS-B2 | Ein Video oder mehrer Bilder mit zusätzlichem Ton oder Text in dem erklärt wird, warum eine Loop Closure sichtbar wird und wie sie die Karte verändert. |
-| FA-50 | Vergleich der SLAM und reinen Odometrie Karte mit Dokumentation. | FA | Muss | POS-B2 | Eine Odometrie und SLAM Karte der gleichen Strecke wurde analysiert und Dokumentiert, dabei wurde Wandversatz, geschlossene Ecken, Drift und Kartenqualität besonders gut verglichen. |
-| FA-51 | Es muss einen `map-saver` geben der Die Karte und zusätzliche Metadaten in einem yaml file Spechert. | FA | Muss | POS-B2 | Der `map-saver` muss mit `ros2 run nav2_map_server map_saver_cli -f <dateipfad>` ausführbar sein und ein Kartenbild mit zusätzlicher `.yaml` datei generieren die, die Metadaten enthält. |
+| FA-49 | Eine Route mit Loop Closure muss Dokumentiert werden. | FA | Muss | POS-B2 | Die Dokumentation des Loop Closures besteht aus einem Video oder mehrer Bilder mit zusätzlichem Ton oder Text in dem erklärt wird, warum eine Loop Closure sichtbar wird und wie sie die Karte verändert. |
+| FA-50 | Die SLAM und reinen Odometrie Karte muss mit Dokumentation verglichen werden. | FA | Muss | POS-B2 | Eine Odometrie und SLAM Karte der gleichen Strecke wurde analysiert und Dokumentiert, dabei wurde Wandversatz, geschlossene Ecken, Drift und Kartenqualität besonders gut verglichen. |
+<div style="page-break-before:always">&nbsp;</div>
+<p></p>
+
+| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
+|---|---|---|---|---|---|
+| FA-51 | Es muss einen `map-saver` geben der die Karte und zusätzliche Metadaten in einem yaml Datei speichert. | FA | Muss | POS-B2 | Der `map-saver` muss mit `ros2 run nav2_map_server map_saver_cli -f <dateipfad>` ausführbar sein und ein Kartenbild mit zusätzlicher `.yaml` datei generieren die, die Metadaten enthält. |
 
 
 ### C: Backend mit FastAPI
@@ -194,6 +216,11 @@ Autor: Alexei
 | FA-55  | Das Backend muss über `DELETE /maps/{id}` eine gespeicherte Karte löschen.                                                                                                                                         | FA  | Muss      | POS-C  | Die Antwort hat den Statuscode 204. Ein anschließendes `GET /maps/{id}` liefert 404 und die Karte fehlt in `GET /maps`.                                                                               |
 | FA-56  | Das Backend muss über `GET /health` seinen Status liefern.                                                                                                                                                         | FA  | Muss      | POS-C  | Bei laufendem Backend hat die Antwort den Statuscode 200 und enthält ein Statusfeld (z. B. `{"status": "ok"}`).                                                                                       |
 | FA-57  | Eine Karte muss mindestens aus folgenden Feldern bestehen: ID, Name, Erstellungszeitpunkt, Quelle (`odometry_baseline` oder `slam_toolbox`), Frame, Zellgröße, Breite, Höhe, Ursprung (x, y, yaw) und Rasterdaten. | FA  | Muss      | POS-C  | Die Antwort von `GET /maps/{id}` enthält jedes dieser Felder.                                                                                                                                         |
+<div style="page-break-before:always">&nbsp;</div>
+<p></p>
+
+| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
+|---|---|---|---|---|---|
 | FA-58  | Das Backend muss die ID einer neuen Karte selbst vergeben.                                                                                                                                                         | FA  | Muss      | POS-C  | Zwei nacheinander gespeicherte Karten haben unterschiedliche IDs. Eine in der Anfrage mitgeschickte ID wird nicht übernommen.                                                                         |
 | FA-59  | Das Backend muss alle Eingaben mit Pydantic-Modellen validieren und fehlerhafte Daten ablehnen.                                                                                                                    | FA  | Muss      | POS-C  | Eine Anfrage mit fehlendem Pflichtfeld oder falschem Datentyp liefert den Statuscode 422. Es wird keine Karte gespeichert.                                                                            |
 | FA-60  | Das Backend soll prüfen, ob die Rasterdaten zur Kartengröße passen: Die Anzahl der Zellen soll Breite × Höhe entsprechen und jede Zelle soll den Wert -1 oder einen Wert von 0 bis 100 haben.                      | FA  | Soll      | POS-C  | Eine Anfrage mit falscher Zellenanzahl oder einem Wert außerhalb des Bereichs liefert den Statuscode 422.                                                                                             |
@@ -235,6 +262,11 @@ Autor: Tobias
 | NFA-05 | Wenn der Roboter sich bewegt, muss es immer eine Person mit Zugriff auf die Bremse geben.                                  | NFA | Muss      | POS-8  | Wenn der Roboter sich bewegt, muss eine Person immer aktiv an der Steuerung stehen, um im Notfall die Bremse (Leertaste, q, STRG+C) betätigen zu können.                               |
 | NFA-06 | Der Roboter wird nur auf freien Flächen ohne Gefahren von physischen Abstürzen (nicht Programmabsturz) bewegt.             | NFA | Muss      | POS-8  | Wenn der Roboter gefahren wird, muss von den beaufsichtigenden Personen sichergestellt werden, dass es keine Gefahren gibt, wo der Roboter abstürzen kann (wie Kanten, Treppen, etc.). |
 | NFA-07 | Der Akku des Roboters wird nur mit einem für den Turtlebot3 Burger bestimmten Ladegerät geladen.                    | NFA | Muss      | POS-8  | Der Akku wird nicht mit 3rd Party Ladegeräten geladen werden, nur mit einem mitgelieferten Ladegerät für den Turtlebot3 Burger.                                                        |
+<div style="page-break-before:always">&nbsp;</div>
+<p></p>
+
+| ID | Anforderung | Typ | Priorität | Quelle | Abnahmekriterium |
+|---|---|---|---|---|---|
 | NFA-08 | Der Akku des Roboters wird nur unter Beaufsichtigung einer Person geladen, damit im Notfall schnell reagiert werden kann.  | NFA | Muss      | POS-8  | Während des Ladens muss immer eine Person anwesend sein, die im Fall von Problemen (z.B. Aufblähen des Akkus) eingreifen kann.                                                         |
 | NFA-09 | Beschädigte oder aufgeblähte Akkus werden nicht für den Roboter verwendet.                                                 | NFA | Muss      | Eigen  | Vor Verwendung eines Akkus wird dieser auf visuelle Schäden überprüft, wenn dieser in irgendeiner Weise beschädigt ist, wird dieser nicht verwendet und gemeldet.                      |
 | NFA-10 | Es muss für jeden Teil des Systems eine für **Benutzer** ausgelegt Dokumentation in **readme.md** des Repos geben.         | NFA | Muss      | Eigen  | In jedem Repo gibt es eine Dokumentation im readme.md, dessen Fokus auf Ausführung des Systems liegt.                                                                                  |
@@ -279,23 +311,23 @@ Kurzbeschreibung: Der **Bediener** wählt eine Kartenquelle und fährt den Robot
     1. Der **Bediener** wählt eine Kartenquelle (SLAM oder Baseline).
     2. Optional: Der **Bediener** fährt durch den Raum, wobei die lokale Karte aktualisiert wird
     3. Ein Snapshot (periodische Auslösung) wird ausgelöst.
-    3. Der Node **map_uploader** erstellt aus der aktuellen Karte vom Quell-Topic ein JSON (Raster, Metadaten, Quelle, Zeitstempel).
-    4. Der Node **map_uploader** sendet POST /maps mit X-API-KEY an Backend.
+    4. Der Node **map_uploader** erstellt aus der aktuellen Karte vom Quell-Topic ein JSON (Raster, Metadaten, Quelle, Zeitstempel).
+    5. Der Node **map_uploader** sendet POST /maps mit X-API-KEY ans Backend.
         <ol type="a">
         <li>Das Backend überprüft, ob der API-Schlüssel gültig ist.</li>
         <li>Das Backend überprüft, ob die Daten gültig sind.</li>
         <li>Das Backend speichert die Karte in der Datenbank</li>
         <li>Das Backend gibt <b>201 Created</b> mit Karten-ID zurück</li>
         </ol>
-    5. Der Node **map_uploader** loggt die zurückgegebene Karten-ID
+    6. Der Node **map_uploader** loggt die zurückgegebene Karten-ID
 - Alternativ- und Fehlerabläufe
-    - 4\. Backend nicht erreichbar:
+    - 5\. Backend nicht erreichbar:
         - 1\. map_uploader loggt den Fehler.
         - 2\. map_uploader wartet das Retry-Intervall ab und macht dann wieder **Schritt 4**
-    - 4.a. API-Schlüssel ist ungültig:
+    - 5.a. API-Schlüssel ist ungültig:
         - 1\. Das Backend gibt **401 Unauthorized** zurück
         - 2\. map_uploader loggt den Fehler: **API-Schlüssel ungültig**
-    - 4.b. Daten sind ungültig:
+    - 5.b. Daten sind ungültig:
         - 1\. Das Backend gibt **422 Unprocessable Content** zurück
         - 2\. map_uploader loggt den Fehler: **Daten ungültig**
 - Nachbedingung
@@ -363,7 +395,7 @@ Kurzbeschreibung: Der **Bediener** fährt den Roboter per Tastatur die von **key
 - Zugehörige Requirements
     - FA-01 - FA-14
     - FA-75 - FA-77
-    - FA-15 - FA-23
+    - FA-15 - FA-22
     - NFA-05 - NFA-06
 
 #### Use Case 3:
@@ -451,7 +483,7 @@ Kurzbeschreibung: Der **Bediener des Roboters** sieht live die Lidar-Werte und d
 - Nachbedingung
     - Man kann sehen, wie weit der Roboter gefahren ist und wie weit entfernt er von anderen Objekten ist 
 - Zugehörige Requirements
-    - FA-24 - FA-27
+    - FA-23 - FA-26
 
 #### Use Case 5:
 
@@ -468,6 +500,8 @@ Kurzbeschreibung: Ein **Benutzer** hat für jeden Teil des Systems eine Dokument
 - Ziel
     - Der Akteur **Benutzer** hat Zugriff auf die Dokumentation für einen oder mehrere Teile des Systems.
 - Vorbedingungen
+    - Internetverbindung
+    - Github ist erreichbar
 - Auslöser
     - Der **Benutzer** will eine Dokumentation haben.
 - Hauptablauf
@@ -520,6 +554,8 @@ Autor: Christof
 
 Autor: Alexei
 
+Zuerst in der Zeile verlesen, deshalb Aktivitätsdiagramm über falsches Thema als Extra
+
 ![Diagramme/Aktivitätsdiagramm_1.png](Diagramme/Aktivitätsdiagramm_1.png)
 
 ![Diagramme/Aktivitätsdiagramm_2.png](Diagramme/Aktivitätsdiagramm_2.png)
@@ -538,9 +574,9 @@ Autor: Christof
 
 ## ERM & RM
 
-### ERM
-
 Autor: Vladislav
+
+### ERM
 
 ![Diagramme/ERM.png](Diagramme/ERM.png)
 
@@ -563,19 +599,24 @@ Co-Autoren: Alexei, Christof
 | AP-02 | Tasteneingaben erkennen (FA-01) | Tasteneingaben im Terminal erkennen und eingeben ohne Enter drücken zu müssen | 2 | 1 Woche | - | Tobias |
 | AP-03 | Topics abonnieren (/cmd_vel_key & /scan) und überprüfte Werte veröffentlichen (geometry_msgs/Twists auf /cmd_vel) (FA-15, FA-16 & FA-17, FA-18) | Daten werden richtig empfangen und veröffentlicht | 3 | 1 Woche | AP-01 | Tobias | 
 | AP-04 | Hindernisstopp im motor_controller: Vorwärtsfahrt sperren, wenn ±30° vor dem Roboter ein Hindernis näher als der einstellbare Abstand ist (FA-21, FA-22) | Bei Hindernis unter dem Abstand fährt der Roboter nicht vorwärts, Drehen und Rückwärtsfahren gehen weiterhin | 4 | 1 Woche | AP-03 | Tobias |
-| AP-05 | Lidar Werte live im Terminal anzeigen (FA-24, FA-25) | Alle Werte werden im Terminal angezeigt und aktualisiert | 5 | 1 Woche| - | Vladislav |
-| AP-06 | Ungültige Messwerte werden ignoriert (FA-27) | Ungültige Messwerte (inf, NaN, Werte außerhalb  range_min/range_max) werden ignoriert und nicht im Terminal angezeigt. | 1 | 1 Woche | AP-05 | Vladislav |
-| AP-07 | Kamerabild im Kamerafenster anzeigen (FA-28) | Es wird einmal pro Sekunde ein Bild von der Kamera im Kamerafenster angezeigt | 5 | 1 Woche | - | Vladislav |
-| AP-08 | Kamerabild speichern (FA-30) | Mithilfe eines Knopfdrucks im Kamerafenster kann ein Bild gespeichert werden | 2 | 1 Woche | - | Vladislav |
+| AP-05 | Lidar Werte live im Terminal anzeigen (FA-23, FA-24) | Alle Werte werden im Terminal angezeigt und aktualisiert | 5 | 1 Woche| - | Vladislav |
+| AP-06 | Ungültige Messwerte werden ignoriert (FA-26) | Ungültige Messwerte (inf, NaN, Werte außerhalb  range_min/range_max) werden ignoriert und nicht im Terminal angezeigt. | 1 | 1 Woche | AP-05 | Vladislav |
+| AP-07 | Kamerabild im Kamerafenster anzeigen (FA-27) | Es wird einmal pro Sekunde ein Bild von der Kamera im Kamerafenster angezeigt | 5 | 1 Woche | - | Vladislav |
+| AP-08 | Kamerabild speichern (FA-29) | Mithilfe eines Knopfdrucks im Kamerafenster kann ein Bild gespeichert werden | 2 | 1 Woche | - | Vladislav |
 | AP-09 | Karte aus /scan und /odom erstellen (FA-31) | Karte wird auf /map_baseline veröffentlicht | 15 | 3 Wochen | - | Christof |
 | AP-10 | Karte lokal als Bild speichern (FA-38) | Karte wird als PNG gespeichert | 1 | 1 Woche | AP-09 | Christof |
-| AP-11 | Der Roboter erstellt eine Karte mit seiner angezeigten Position (FA-42, FA-49) | Mit funktionierendem scan-matching wird eine Karte erstellt und die Position des Roboters wird in der Karte angezeigt | 10 | 2 Wochen | - | Christof |
-| AP-12 | Karte mit RViz2 anzeigen (FA-48) | Karte wird mit RViz2 angezeigt, währenddessen wird map geprüft zuletzt werden Map und LaserScan zu TF hinzugefügt | 3 | 1 Woche | AP-11 | Christof |
+| AP-11 | Der Roboter erstellt eine Slam-Karte mit seiner angezeigten Position (FA-42, FA-49) | Mit funktionierendem scan-matching wird eine Karte erstellt und die Position des Roboters wird in der Karte angezeigt | 10 | 2 Wochen | - | Christof |
+<div style="page-break-before:always">&nbsp;</div>
+<p></p>
+
+| ID | Arbeitspaket | Fertig-Kriterium | Aufwand (h) | Dauer | Abhängig von | Verantwortlich |
+|---|---|---|---|---|---|---|
+| AP-12 | Slam-Karte mit RViz2 anzeigen (FA-48) | Karte wird mit RViz2 angezeigt, währenddessen wird map geprüft zuletzt werden Map und LaserScan zu TF hinzugefügt | 3 | 1 Woche | AP-11 | Christof |
 | AP-13 | REST-Endpunkt GET /maps/{id} (Fa-54) | Gibt Karte mit Status 200, und Fehler mit 404 | 3 | 1 Woche | - | Alexei |
 | AP-14 | API-Schlüssel für POST /maps und DELETE /maps/{id} (FA-63) | Ohne Schlüssel oder mit falschem Schlüssel kommt 401 | 2 | 1 Woche | - | Alexei |
 | AP-15 | Ausgewählte Karte im Viewer anzeigen (FA-71) | Unbekanntes Feld grau, frei weiß und belegt schwarz | 5 | 1 Woche | AP-13 | Alexei |
 | AP-16 | Fehlermeldung im Viewer wenn Backend nicht erreichbar ist (FA-74) | Viewer zeigt an "Backend nicht erreichbar" anstatt abzustürzen | 2 | 1 Woche | AP-15 | Alexei |
-| AP-27 | map_builder Kartenlogik umsetzen (FA-32, FA-37, FA-40) | Messpunkte werden richtig als frei, belegt oder unbekannt in die Karte eingetragen | 10 | 2 Wochen | AP-09 | Christof |
+| AP-27 | Karte mit map_uploader ans Backend senden (FA-41, FA-66, FA-69) | Karte erscheint nach dem Auslösen in GET /maps | 3 | 1 Woche | AP-09 & AP-11 & AP-14 | Vladislav |
 
 
 #### Arbeitspakete-SYP
@@ -583,17 +624,20 @@ Co-Autoren: Alexei, Christof
 | ID | Arbeitspaket | Fertig-Kriterium | Aufwand (h) | Dauer | Abhängig von | Verantwortlich |
 |---|---|---|---|---|---|---|
 | AP-17 | Lastenheft Requirements | Im Lastenheft gibt es mindestens 10 Requirements und 5 Non-Functional Requirements, verteilt über die 4 POS Teile (A, B, C, D) oder selbst erfunden | 20 | 4 Wochen | - | Tobias |
-| AP-18 | Lastenheft User Stories | Im Lastenheft gibt es mindestens 5 User Stories | 2 | 1 Tag | - | Tobias |
-| AP-19 | Lastenheft Use Cases & Use Case Diagramm |  Im Lastenheft gibt es mindestens 5 Use Cases zu den User Stories | 5 | 1 Woche | AP-18 | Tobias, Alexei, Christof |
+| AP-18 | Lastenheft User Stories | Im Lastenheft gibt es mindestens 5 User Stories | 2 | 1 Woche | - | Tobias |
+| AP-19 | Lastenheft Use Cases & Use Case Diagramm |  Im Lastenheft gibt es mindestens 5 Use Cases zu den User Stories | 5 | 1 Woche | AP-18 | Tobias |
 | AP-20 | Lastenheft Komponentendiagramm | Im Lastenheft gibt es ein vollständiges Komponentendiagramm des ganzen Systems (Roboter, ROS2 Nodes & Packages, Backend, Viewer) | 3 | 1 Woche | - | Christof |
 | AP-21 | Lastenheft Aktivitätsdiagramm | Im Lastenheft gibt es ein vollständiges Aktivitätsdiagramm zu Karte erstellen und an das Backend übertragen | 3 | 1 Woche | - | Alexei |
 | AP-22 | Lastenheft Sequenzdiagramm | Im Lastenheft gibt es ein vollständiges Sequenzdiagramm zu Roboter per Tastatur steuern | 3 | 1 Woche | - | Tobias |
 | AP-23 | Lastenheft ERM und RM | Im Lastenheft gibt es ein vollständiges ERM und RM Diagramm der Datenbank. | 2 | 1 Woche | - | Vladislav |
-| AP-24 | Lastenheft Arbeitspakete | Im Lastenheft gibt es mindestens 10 konkrete Arbeitspakete | 8 | 1 Woche | AP-17 | Alle |
+| AP-24 | Lastenheft Arbeitspakete | Im Lastenheft gibt es mindestens 10 konkrete Arbeitspakete | 8 | 1 Woche | AP-17 | Vladislav |
 | AP-25 | Lastenheft Ressourcenplan | Im Lastenheft gibt es einen vollständigen Ressourcenplan | 3 | 1 Woche | AP-24 | Alexei |
-| AP-26 | Lastenheft Zeitplan | Im Lastenheft gibt es einen vollständigen Zeitplan, mit allen Arbeitspaketen aus AP-24 und Meilensteinen | 3 | 1 Woche | AP-24 | Tobias, Alexei |
+| AP-26 | Lastenheft Zeitplan | Im Lastenheft gibt es einen vollständigen Zeitplan, mit allen Arbeitspaketen aus AP-24 und Meilensteinen | 3 | 1 Woche | AP-24 | Christof |
 
 ### Ressourcenplan
+
+Autor: Alexei
+Co-Autor: Tobias
 
 | ID | Arbeitspaket | Geplant (h) | Alexei | Vladislav | Tobias | Christof |
 |---|---|---|---|---|---|---|
@@ -607,8 +651,8 @@ Co-Autoren: Alexei, Christof
 | AP-08 | Kamerabild speichern | 2 |  | V |  |  |
 | AP-09 | Karte aus /scan und /odom erstellen | 15 |  |  | M | V |
 | AP-10 | Karte lokal als PNG speichern | 1 |  |  |  | V |
-| AP-11 | Roboter erstellt eine Karte | 10 |  | M |  | V |
-| AP-12 | Karte mit RViz2 anzeigen | 3 |  |  | M | V |
+| AP-11 | Roboter erstellt eine Slam-Karte | 10 |  | M |  | V |
+| AP-12 | Slam-Karte mit RViz2 anzeigen | 3 |  |  | M | V |
 | AP-13 | REST-Endpunkt GET /maps/{id} | 3 | V |  |  |  |
 | AP-14 | API-Schlüssel für POST /maps und DELETE /maps/{id} | 2 | V |  |  |  |
 | AP-15 | Ausgewählte Karte im Viewer anzeigen | 5 | V |  |  |  |
@@ -623,9 +667,27 @@ Co-Autoren: Alexei, Christof
 | AP-24 | Lastenheft Arbeitspakete | 8 | M | V | M | M |
 | AP-25 | Lastenheft Ressourcenplan | 3 | V |  | M |  |
 | AP-26 | Lastenheft Zeitplan | 3 |  |  |  | V |
-|---|---|---|---|---|---|---|
-| Summe (h) | | | 23,17 | 27 | 38.17 | 29.67 |
+| AP-27 | Karte mit map_uploader ans Backend senden | 3 |  | V |  |  |
+| Summe (h) | | Gesamt (h): 123 | 25,17 | 30 | 38.17 | 29.67 |
 
 ### Zeitplan
 
+Autor: Christof
+
 ![Diagramme/Zeitplan.png](Diagramme/Zeitplan.png)
+
+[Diagramm in Github](https://github.com/Gruppe1-HTL-Rankweil-POS-SYP-2026-2027/Lastenheft/blob/main/Diagramme/Zeitplan.png)
+
+#### Kapazitätscheck
+
+Autor: Tobias
+
+- Geplant
+    - 123 Stunden
+
+- Verfügbar
+    - vor SYP-Abgabe (Unterricht): 6 Einheiten * 4,5h * 4 Personen = **108h**
+    - nach SYP-Abgabe und Ferien (Unterricht): 2 Einheiten * 4,5h * 4 Personen = **36h**
+    - Gesamt (nur Unterricht, keine Freizeit): **144h**
+
+Fazit: Es sollte allein im Unterricht genug Zeit für die Arbeitspakete geben.
